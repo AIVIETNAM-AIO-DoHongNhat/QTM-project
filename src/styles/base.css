@@ -239,6 +239,7 @@ pre {
   font: 14px/1.65 var(--mono);
 }
 .command-line {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -254,24 +255,92 @@ pre {
   color: var(--code-ink);
   white-space: pre-wrap;
 }
+/* Chép xong: vệt chọn quét qua đúng phần chữ vừa chép rồi mờ đi. */
+@property --mark {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+.command-line[data-state='copied'] code span {
+  border-radius: 3px;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 0 100%;
+  animation: mark 1s;
+}
+@keyframes mark {
+  from {
+    --mark: #7ea0f580;
+    background-size: 0 100%;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  35%,
+  55% {
+    --mark: #7ea0f580;
+    background-size: 100% 100%;
+  }
+  to {
+    --mark: #7ea0f500;
+    background-size: 100% 100%;
+  }
+}
 .command-line button {
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 8px;
   background: none;
   color: var(--code-mut);
+  transition: background 0.15s, color 0.15s;
 }
-.command-line button:hover {
-  color: #fff;
+@media (hover: hover) {
+  .command-line button:hover {
+    background: #ffffff1a;
+    color: #fff;
+  }
+}
+.command-line button:active {
+  background: #ffffff2e;
+}
+/* Hai biểu tượng chồng lên nhau, đổi chỗ bằng độ mờ và cỡ. */
+.command-line button svg {
+  grid-area: 1/1;
+  transition: opacity 0.15s, transform 0.25s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.command-line button:active svg {
+  transform: scale(0.85);
+}
+.command-line .done-icon,
+.command-line[data-state='copied'] .copy-icon {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.command-line[data-state='copied'] .done-icon {
+  opacity: 1;
+  transform: none;
+}
+.command-line[data-state='copied'] button {
+  color: #66cf9f;
 }
 .command-line button:focus-visible {
   outline-color: #9bb8ff;
   outline-offset: -3px;
 }
-.command-line [role='status']:not(:empty) {
+/* Chép được thì chỉ đọc cho trình đọc màn hình, không chen thêm dòng làm trang giật. */
+.command-line [role='status'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.command-line[data-state='selected'] [role='status'] {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  white-space: normal;
   grid-column: 1/-1;
   padding-bottom: 6px;
   font-size: var(--s1);

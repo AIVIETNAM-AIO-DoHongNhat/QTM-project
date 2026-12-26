@@ -31,10 +31,10 @@ npm test
 | `src/lib` | Logic thuần có test: subnet, định tuyến, ACL, RAID, quyền, Kerberos |
 | `src/content/devices.ts` | Thiết bị của hệ thống C02: địa chỉ, vai trò, các bài liên quan. Sơ đồ trang chủ và bảng danh mục cùng đọc từ đây |
 | `src/components` | Khung trang, trang chủ, trang bài học, bảng lệnh, tìm kiếm |
-| `src/figures` | Hình tương tác của từng mục |
+| `src/figures` | Hình tương tác của từng mục. `visuals.tsx` chứa các hình minh họa tĩnh, bài nào dùng thì khai báo ở trường `visuals` |
 | `src/scenes` | Cảnh Three.js. `kit.tsx` chứa khung vẽ và mô hình thiết bị dùng chung |
 | `src/styles/tokens.css` | Màu sáng/tối, màu của từng lớp, cỡ chữ |
-| `src/styles` | `base.css` cho phần chung, `shell.css` cho thanh trên và mục lục, `home.css`, `topic.css`, `figures.css` cho hình tương tác |
+| `src/styles` | `base.css` cho phần chung, `shell.css` cho thanh trên và mục lục, `home.css`, `topic.css`, `figures.css` cho hình tương tác, `visuals.css` cho hình minh họa |
 
 ## Sửa hoặc thêm một mục
 

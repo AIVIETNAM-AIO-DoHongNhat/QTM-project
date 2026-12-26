@@ -1,4 +1,5 @@
 import { KerberosFigure } from '../../figures/theory'
+import { TicketVisual } from '../../figures/visuals'
 import type { TheoryTopic } from '../types'
 
 export const kerberos: TheoryTopic = {
@@ -7,12 +8,10 @@ export const kerberos: TheoryTopic = {
   title: 'Xác thực bằng Kerberos',
   summary: 'Kerberos xác thực người dùng bằng ticket (vé) có thời hạn, thay cho việc gửi mật khẩu tới từng dịch vụ.',
   related: 'dong-bo-gio',
-  problem: (
-    <>
-      <p>Một người dùng truy cập nhiều dịch vụ trong ngày. Nếu mỗi dịch vụ đều yêu cầu mật khẩu, mật khẩu được truyền nhiều lần trên mạng và mỗi máy chủ phải tự kiểm tra.</p>
-      <p>Người dùng cần xác thực một lần với một bên tin cậy, sau đó truy cập các dịch vụ mà không gửi lại mật khẩu.</p>
-    </>
-  ),
+  problem: {
+    issue: 'Một người dùng truy cập nhiều dịch vụ trong ngày. Nếu mỗi dịch vụ đều yêu cầu mật khẩu, mật khẩu được truyền nhiều lần trên mạng và mỗi máy chủ phải tự kiểm tra.',
+    need: 'Người dùng cần xác thực một lần với một bên tin cậy, sau đó truy cập các dịch vụ mà không gửi lại mật khẩu.',
+  },
   concept: (
     <>
       <p>Kerberos là giao thức xác thực mặc định của miền Active Directory. Thành phần cấp ticket là KDC (Key Distribution Center), chạy trên mọi DC.</p>
@@ -25,9 +24,12 @@ export const kerberos: TheoryTopic = {
     answer: 'TGT dùng để yêu cầu KDC cấp vé dịch vụ. Máy trạm trình vé dịch vụ cho máy chủ tệp. Máy chủ còn kiểm tra quyền trên tài nguyên.',
   },
   steps: [
-    'Khi đăng nhập, máy trạm xác thực với KDC và nhận TGT (Ticket Granting Ticket).',
-    'Khi cần một dịch vụ, máy trạm gửi TGT tới KDC để nhận service ticket.',
-    'Máy trạm gửi service ticket tới máy chủ. Máy chủ kiểm tra ticket mà không cần mật khẩu của người dùng.',
+    { name: 'Nhận TGT', text: 'Khi đăng nhập, máy trạm xác thực với KDC và nhận TGT (Ticket Granting Ticket).' },
+    { name: 'Xin service ticket', text: 'Khi cần một dịch vụ, máy trạm gửi TGT tới KDC để nhận service ticket.' },
+    { name: 'Truy cập dịch vụ', text: 'Máy trạm gửi service ticket tới máy chủ. Máy chủ kiểm tra ticket mà không cần mật khẩu của người dùng.' },
+  ],
+  visuals: [
+    { at: 'cac-buoc', Body: TicketVisual, caption: 'Hai loại vé khác nhau ở nơi trình vé.' },
   ],
   Figure: KerberosFigure,
   caption: 'Các lượt trao đổi từ lúc đăng nhập đến lúc truy cập dịch vụ.',

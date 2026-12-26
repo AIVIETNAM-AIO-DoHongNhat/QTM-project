@@ -1,4 +1,5 @@
 import { RipFigure } from '../../figures/project'
+import { SummaryVisual } from '../../figures/visuals'
 import type { ProjectTopic } from '../types'
 
 export const ripv2: ProjectTopic = {
@@ -9,6 +10,9 @@ export const ripv2: ProjectTopic = {
   related: 'dinh-tuyen',
   Figure: RipFigure,
   caption: 'Bảng định tuyến của R1-TRUSO, R0-CORE và R2-NGHIEPVU. Ô tô màu là route vừa học được.',
+  visuals: [
+    { at: 'thong-so', Body: SummaryVisual, caption: 'Thông tin mà R0 nhận được từ R1 và R2 trong hai trường hợp.' },
+  ],
   facts: [
     {
       term: 'Cấu hình trên cả ba router',

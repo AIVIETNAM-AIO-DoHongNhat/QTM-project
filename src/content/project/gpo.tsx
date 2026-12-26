@@ -1,4 +1,5 @@
 import { GpoFigure } from '../../figures/project'
+import { GpoPathVisual } from '../../figures/visuals'
 import type { ProjectTopic } from '../types'
 
 export const gpo: ProjectTopic = {
@@ -9,6 +10,9 @@ export const gpo: ProjectTopic = {
   related: 'gpo',
   Figure: GpoFigure,
   caption: 'Thiết lập và GPO tương ứng khi đăng nhập trên máy trạm. Tên có chữ U áp cho người dùng, chữ C áp cho máy tính.',
+  visuals: [
+    { at: 'thong-so', Body: GpoPathVisual, caption: 'Đường đi của một GPO từ lúc soạn đến lúc áp dụng.' },
+  ],
   facts: [
     { term: 'Quy trình soạn', detail: 'GPO được soạn trên miền thử thu.lab.test, sao lưu, sau đó nhập vào c02.lab.test.' },
     { term: 'Chặn Paint', detail: 'Dùng AppLocker với Packaged app Rules. Dịch vụ Application Identity phải chạy thì quy tắc mới có hiệu lực.' },

@@ -1,4 +1,5 @@
 import { MailFigure } from '../../figures/theory'
+import { DeliverMailVisual } from '../../figures/visuals'
 import type { TheoryTopic } from '../types'
 
 export const thu: TheoryTopic = {
@@ -7,12 +8,10 @@ export const thu: TheoryTopic = {
   title: 'Dịch vụ thư điện tử',
   summary: 'Máy chủ thư nhận, lưu và chuyển thư giữa các hộp thư.',
   related: 'thu-mdaemon',
-  problem: (
-    <>
-      <p>Các phòng cần trao đổi văn bản có lưu vết, kể cả khi người nhận không trực tuyến. Thư mục chia sẻ không thông báo cho người nhận và không lưu lịch sử trao đổi.</p>
-      <p>Cần một máy chủ giữ thư cho đến khi người nhận đọc và chuyển được thư tới miền khác.</p>
-    </>
-  ),
+  problem: {
+    issue: 'Các phòng cần trao đổi văn bản có lưu vết, kể cả khi người nhận không trực tuyến. Thư mục chia sẻ không thông báo cho người nhận và không lưu lịch sử trao đổi.',
+    need: 'Cần một máy chủ giữ thư cho đến khi người nhận đọc và chuyển được thư tới miền khác.',
+  },
   concept: (
     <>
       <p>SMTP là giao thức gửi và chuyển thư. IMAP và POP3 là hai giao thức nhận thư.</p>
@@ -25,10 +24,13 @@ export const thu: TheoryTopic = {
     answer: 'Kiểm tra cấu hình gửi thư SMTP và phản hồi từ máy chủ gửi. IMAP chỉ giúp ứng dụng truy cập hộp thư, nên kết nối IMAP thành công chưa xác nhận được bước gửi.',
   },
   steps: [
-    'Mail client gửi thư lên máy chủ bằng SMTP.',
-    'Máy chủ xác định miền của người nhận.',
-    'Nếu cùng miền, máy chủ lưu thư vào hộp thư. Nếu khác miền, máy chủ truy vấn bản ghi MX rồi chuyển thư.',
-    'Người nhận đọc thư bằng IMAP hoặc POP3.',
+    { name: 'Gửi thư lên máy chủ', text: 'Mail client gửi thư lên máy chủ bằng SMTP.' },
+    { name: 'Xét miền người nhận', text: 'Máy chủ xác định miền của người nhận.' },
+    { name: 'Lưu hoặc chuyển tiếp', text: 'Nếu cùng miền, máy chủ lưu thư vào hộp thư. Nếu khác miền, máy chủ truy vấn bản ghi MX rồi chuyển thư.' },
+    { name: 'Đọc thư', text: 'Người nhận đọc thư bằng IMAP hoặc POP3.' },
+  ],
+  visuals: [
+    { at: 'cac-buoc', Body: DeliverMailVisual, caption: 'Đường đi của thư trong hai trường hợp.' },
   ],
   Figure: MailFigure,
   caption: 'Đường đi của một thư giữa hai miền khác nhau, theo thứ tự từ trên xuống.',

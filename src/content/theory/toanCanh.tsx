@@ -1,4 +1,5 @@
 import { TcpIpFigure } from '../../figures/theory'
+import { TroubleshootVisual } from '../../figures/visuals'
 import type { TheoryTopic } from '../types'
 
 export const toanCanh: TheoryTopic = {
@@ -7,12 +8,10 @@ export const toanCanh: TheoryTopic = {
   title: 'Tổng quan quản trị mạng',
   summary: 'Quản trị mạng gồm cấu hình, giám sát và bảo vệ thiết bị mạng, máy chủ và dịch vụ của một tổ chức.',
   related: 'hanh-trinh',
-  problem: (
-    <>
-      <p>Một cơ quan có nhiều máy tính cần dùng chung dữ liệu, máy in và ứng dụng. Khi mỗi máy được cấu hình riêng, thông số giữa các máy sai lệch, sự cố khó xác định nguyên nhân và không kiểm soát được ai truy cập dữ liệu nào.</p>
-      <p>Hệ thống cần được cấu hình thống nhất, giám sát liên tục và phân quyền theo vai trò.</p>
-    </>
-  ),
+  problem: {
+    issue: 'Một cơ quan có nhiều máy tính cần dùng chung dữ liệu, máy in và ứng dụng. Khi mỗi máy được cấu hình riêng, thông số giữa các máy sai lệch, sự cố khó xác định nguyên nhân và không kiểm soát được ai truy cập dữ liệu nào.',
+    need: 'Hệ thống cần được cấu hình thống nhất, giám sát liên tục và phân quyền theo vai trò.',
+  },
   concept: (
     <>
       <p>Mạng Windows được tổ chức theo hai mô hình là workgroup và miền (domain). Trong workgroup, mỗi máy tự lưu tài khoản và dữ liệu. Trong miền, máy chủ lưu tập trung tài khoản và chính sách, nên phù hợp với cơ quan có nhiều máy.</p>
@@ -25,10 +24,13 @@ export const toanCanh: TheoryTopic = {
     answer: 'Kiểm tra cáp, cổng switch và trạng thái card mạng ở tầng truy cập mạng. Khi liên kết đã hoạt động, kiểm tra địa chỉ IP rồi mới thử phân giải tên và mở web.',
   },
   steps: [
-    'Tầng Application (ứng dụng) tạo dữ liệu theo giao thức của dịch vụ, ví dụ HTTP.',
-    'Ở tầng Transport (giao vận), TCP chia dữ liệu thành các đoạn (segment) và ghi port nguồn, port đích.',
-    'Tầng Internet đóng segment thành packet (gói tin), ghi địa chỉ IP nguồn và IP đích.',
-    'Tầng Network Access (truy cập mạng) đóng packet thành frame và truyền qua cáp hoặc sóng. Máy nhận xử lý theo thứ tự ngược lại.',
+    { name: 'Tạo dữ liệu', text: 'Tầng Application (ứng dụng) tạo dữ liệu theo giao thức của dịch vụ, ví dụ HTTP.' },
+    { name: 'Chia segment, ghi port', text: 'Ở tầng Transport (giao vận), TCP chia dữ liệu thành các đoạn (segment) và ghi port nguồn, port đích.' },
+    { name: 'Ghi địa chỉ IP', text: 'Tầng Internet đóng segment thành packet (gói tin), ghi địa chỉ IP nguồn và IP đích.' },
+    { name: 'Truyền frame', text: 'Tầng Network Access (truy cập mạng) đóng packet thành frame và truyền qua cáp hoặc sóng. Máy nhận xử lý theo thứ tự ngược lại.' },
+  ],
+  visuals: [
+    { at: 'nhiem-vu', Body: TroubleshootVisual, caption: 'Khi có sự cố, kiểm tra theo số thứ tự, từ tầng thấp nhất lên.' },
   ],
   Figure: TcpIpFigure,
   caption: 'Mô hình TCP/IP gồm bốn tầng. Mỗi tầng chỉ sử dụng dịch vụ của tầng ngay dưới nó và thêm phần đầu của mình vào khối dữ liệu.',

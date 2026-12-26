@@ -181,6 +181,19 @@
   display: grid;
   gap: 32px 40px;
 }
+.case dt {
+  font-weight: 600;
+}
+.case dd + dt {
+  margin-top: 12px;
+}
+.steps b {
+  display: block;
+  font-size: var(--s3);
+}
+.steps p {
+  margin-top: 4px;
+}
 .steps {
   counter-reset: n;
   display: grid;

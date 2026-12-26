@@ -12,6 +12,14 @@ interface TopicBase {
   related: string
   Figure: ComponentType
   caption: ReactNode
+  visuals?: Visual[]
+}
+
+/** Hình minh họa tĩnh, đặt ngay trong phần mà nó giải thích. */
+export interface Visual {
+  at: 'cac-buoc' | 'bang' | 'nhiem-vu' | 'thong-so'
+  Body: ComponentType
+  caption: string
 }
 
 export interface Table {
@@ -21,11 +29,11 @@ export interface Table {
 }
 
 export interface TheoryTopic extends TopicBase {
-  problem: ReactNode
+  problem: { issue: string; need: string }
   concept: ReactNode
   stepsTitle: string
   review: { question: string; answer: string }
-  steps: ReactNode[]
+  steps: { name: string; text: string }[]
   table: Table
   duties: ReactNode[]
   takeaway: string

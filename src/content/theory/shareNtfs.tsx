@@ -1,4 +1,5 @@
 import { PermissionFigure } from '../../figures/theory'
+import { GatesVisual } from '../../figures/visuals'
 import type { TheoryTopic } from '../types'
 
 export const shareNtfs: TheoryTopic = {
@@ -7,12 +8,10 @@ export const shareNtfs: TheoryTopic = {
   title: 'Quyền Share và quyền NTFS',
   summary: 'Truy cập thư mục qua mạng chịu sự kiểm soát của hai lớp quyền. Mỗi thao tác phải được cả Share và NTFS cho phép.',
   related: 'quyen-thu-muc',
-  problem: (
-    <>
-      <p>Nhiều phòng cùng truy cập một thư mục chia sẻ, nhưng mỗi phòng cần một mức quyền khác nhau. Quyền Share chỉ có ba mức và không có tác dụng khi đăng nhập trực tiếp vào máy chủ.</p>
-      <p>Cần thêm một lớp quyền chi tiết, có hiệu lực với mọi cách truy cập.</p>
-    </>
-  ),
+  problem: {
+    issue: 'Nhiều phòng cùng truy cập một thư mục chia sẻ, nhưng mỗi phòng cần một mức quyền khác nhau. Quyền Share chỉ có ba mức và không có tác dụng khi đăng nhập trực tiếp vào máy chủ.',
+    need: 'Cần thêm một lớp quyền chi tiết, có hiệu lực với mọi cách truy cập.',
+  },
   concept: (
     <>
       <p>Quyền Share đặt trên thư mục được chia sẻ và chỉ áp dụng khi truy cập qua mạng.</p>
@@ -25,10 +24,13 @@ export const shareNtfs: TheoryTopic = {
     answer: 'Không. Share chỉ cho đọc nên thao tác ghi qua mạng bị từ chối. Nếu mở trực tiếp trên máy chủ, quyền NTFS Modify cho phép sửa.',
   },
   steps: [
-    'Trong mỗi lớp, quyền của các nhóm mà người dùng tham gia được cộng dồn.',
-    'Deny đặt trực tiếp trên đối tượng được ưu tiên hơn Allow.',
-    'Khi truy cập qua mạng, quyền hiệu lực (effective permission) là mức chặt hơn giữa Share và NTFS.',
-    'Thư mục con kế thừa (inheritance) quyền NTFS của thư mục cha, trừ khi tắt kế thừa.',
+    { name: 'Cộng quyền các nhóm', text: 'Trong mỗi lớp, quyền của các nhóm mà người dùng tham gia được cộng dồn.' },
+    { name: 'Deny được ưu tiên', text: 'Deny đặt trực tiếp trên đối tượng được ưu tiên hơn Allow.' },
+    { name: 'Lấy mức chặt hơn', text: 'Khi truy cập qua mạng, quyền hiệu lực (effective permission) là mức chặt hơn giữa Share và NTFS.' },
+    { name: 'Kế thừa từ thư mục cha', text: 'Thư mục con kế thừa (inheritance) quyền NTFS của thư mục cha, trừ khi tắt kế thừa.' },
+  ],
+  visuals: [
+    { at: 'cac-buoc', Body: GatesVisual, caption: 'Các lớp quyền phải đi qua trong hai cách truy cập.' },
   ],
   Figure: PermissionFigure,
   caption: 'Độ dài thanh biểu diễn mức quyền. Quyền hiệu lực bằng thanh ngắn hơn.',

@@ -1,6 +1,6 @@
 ﻿import type { ReactNode } from 'react'
 
-export type IconKind = 'srv' | 'pc' | 'web' | 'usr' | 'dir'
+export type IconKind = 'srv' | 'pc' | 'web' | 'usr' | 'grp' | 'dir' | 'disk' | 'doc'
 
 type Position = { x: number; y: number; on?: boolean }
 
@@ -62,6 +62,35 @@ function User() {
   )
 }
 
+function Group() {
+  return (
+    <>
+      <circle cx="13" cy="15" r="8" />
+      <path d="M2 46v-2c0-8 5-13 13-13s15 5 15 13v2z" />
+      <circle cx="-9" cy="13" r="10" />
+      <path d="M-29 47v-2c0-9 8-15 20-15s20 6 20 15v2z" />
+    </>
+  )
+}
+
+function Disk() {
+  return (
+    <>
+      <rect x="-26" y="10" width="52" height="34" rx="5" />
+      <path className="mk" d="M-26 31h52M-16 37.5h.1M4 37.5h13" />
+    </>
+  )
+}
+
+function Doc() {
+  return (
+    <>
+      <path d="M-18 6q0-4 4-4H8l11 11v33q0 4-4 4h-29q-4 0-4-4z" />
+      <path className="mk" d="M8 2v11h11M-9 24H10M-9 32H10M-9 40H3" />
+    </>
+  )
+}
+
 function Folder() {
   return (
     <>
@@ -71,7 +100,7 @@ function Folder() {
   )
 }
 
-const symbols = { srv: Server, pc: Computer, web: Browser, usr: User, dir: Folder }
+const symbols = { srv: Server, pc: Computer, web: Browser, usr: User, grp: Group, dir: Folder, disk: Disk, doc: Doc }
 
 export function Glyph({ kind, x = 0, y = 0, on }: { kind: IconKind; x?: number; y?: number; on?: boolean }) {
   const Symbol = symbols[kind]

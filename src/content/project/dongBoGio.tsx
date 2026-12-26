@@ -1,4 +1,5 @@
 import { ClockFigure } from '../../figures/project'
+import { TimeVisual } from '../../figures/visuals'
 import type { ProjectTopic } from '../types'
 
 export const dongBoGio: ProjectTopic = {
@@ -9,6 +10,9 @@ export const dongBoGio: ProjectTopic = {
   related: 'kerberos',
   Figure: ClockFigure,
   caption: 'Khoảng cho phép mặc định là 5 phút về mỗi phía. Vùng đỏ là khoảng bị từ chối.',
+  visuals: [
+    { at: 'thong-so', Body: TimeVisual, caption: 'Giờ của miền bắt nguồn từ DC01.' },
+  ],
   facts: [
     {
       term: 'Nguồn thời gian',

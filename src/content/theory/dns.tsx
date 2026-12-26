@@ -1,4 +1,5 @@
 import { DnsNameFigure } from '../../figures/theory'
+import { ResolveVisual } from '../../figures/visuals'
 import type { TheoryTopic } from '../types'
 
 export const dns: TheoryTopic = {
@@ -7,12 +8,10 @@ export const dns: TheoryTopic = {
   title: 'Phân giải tên bằng DNS',
   summary: 'DNS ánh xạ tên miền sang địa chỉ IP và ngược lại.',
   related: 'zone-dns',
-  problem: (
-    <>
-      <p>Máy tính liên lạc bằng địa chỉ IP, trong khi người dùng nhớ tên. Tệp hosts trên từng máy ánh xạ được tên sang địa chỉ, nhưng phải sửa thủ công trên mọi máy khi có thay đổi.</p>
-      <p>Cần một hệ thống tra cứu tập trung, trong đó mỗi tổ chức tự quản lý phần tên của mình.</p>
-    </>
-  ),
+  problem: {
+    issue: 'Máy tính liên lạc bằng địa chỉ IP, trong khi người dùng nhớ tên. Tệp hosts trên từng máy ánh xạ được tên sang địa chỉ, nhưng phải sửa thủ công trên mọi máy khi có thay đổi.',
+    need: 'Cần một hệ thống tra cứu tập trung, trong đó mỗi tổ chức tự quản lý phần tên của mình.',
+  },
   concept: (
     <>
       <p>DNS (Domain Name System) tổ chức tên miền theo cấp, đọc từ phải sang trái.</p>
@@ -25,10 +24,13 @@ export const dns: TheoryTopic = {
     answer: 'Đối chiếu bản ghi A trên máy chủ quản lý zone với kết quả ở máy trạm. Bản ghi cũ có thể còn trong bộ nhớ đệm cho đến khi TTL hết hạn.',
   },
   steps: [
-    'Máy trạm tìm trong DNS cache và tệp hosts.',
-    'Nếu chưa có kết quả, máy trạm gửi truy vấn tới máy chủ DNS đã cấu hình.',
-    'Máy chủ có thể trả lời từ zone hoặc bộ nhớ đệm. Nếu cần, nó chuyển tiếp truy vấn hoặc lần theo các máy chủ DNS từ gốc đến máy chủ có thẩm quyền.',
-    'Kết quả được lưu trong cache theo thời gian TTL (Time To Live).',
+    { name: 'Tìm trong máy', text: 'Máy trạm tìm trong DNS cache và tệp hosts.' },
+    { name: 'Hỏi máy chủ DNS', text: 'Nếu chưa có kết quả, máy trạm gửi truy vấn tới máy chủ DNS đã cấu hình.' },
+    { name: 'Lần theo từng cấp', text: 'Máy chủ có thể trả lời từ zone hoặc bộ nhớ đệm. Nếu cần, nó chuyển tiếp truy vấn hoặc lần theo các máy chủ DNS từ gốc đến máy chủ có thẩm quyền.' },
+    { name: 'Lưu kết quả', text: 'Kết quả được lưu trong cache theo thời gian TTL (Time To Live).' },
+  ],
+  visuals: [
+    { at: 'cac-buoc', Body: ResolveVisual, caption: 'Trường hợp DNS nội bộ chưa có kết quả và tự lần theo từng cấp. Máy trạm chỉ hỏi một lần.' },
   ],
   Figure: DnsNameFigure,
   caption: 'Quá trình phân giải tên www.example.com. Ô tô màu là phần tên được xử lý ở bước đang chọn.',

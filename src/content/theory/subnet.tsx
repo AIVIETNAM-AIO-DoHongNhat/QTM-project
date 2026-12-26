@@ -1,4 +1,5 @@
 import { SubnetBitsFigure } from '../../figures/theory'
+import { DeliveryVisual } from '../../figures/visuals'
 import type { TheoryTopic } from '../types'
 
 export const subnet: TheoryTopic = {
@@ -7,12 +8,10 @@ export const subnet: TheoryTopic = {
   title: 'Địa chỉ IP và subnet',
   summary: 'Subnet (mạng con) là tập hợp các địa chỉ IP có cùng Network ID. Các máy trong một subnet gửi dữ liệu trực tiếp cho nhau.',
   related: 'quy-hoach-dia-chi',
-  problem: (
-    <>
-      <p>Khi mọi máy nằm trong một mạng, mỗi gói broadcast được gửi tới tất cả các máy. Switch chuyển frame theo địa chỉ MAC nên không lọc được lưu lượng giữa các phòng ban theo địa chỉ IP.</p>
-      <p>Mạng cần được chia thành nhiều subnet, và lưu lượng giữa các subnet phải đi qua router để kiểm soát được.</p>
-    </>
-  ),
+  problem: {
+    issue: 'Khi mọi máy nằm trong một mạng, mỗi gói broadcast được gửi tới tất cả các máy. Switch chuyển frame theo địa chỉ MAC nên không lọc được lưu lượng giữa các phòng ban theo địa chỉ IP.',
+    need: 'Mạng cần được chia thành nhiều subnet, và lưu lượng giữa các subnet phải đi qua router để kiểm soát được.',
+  },
   concept: (
     <>
       <p>Địa chỉ IPv4 gồm 32 bit, viết thành bốn octet có giá trị từ 0 đến 255. Địa chỉ được chia thành Network ID (phần mạng) và Host ID (phần máy).</p>
@@ -27,10 +26,13 @@ export const subnet: TheoryTopic = {
     answer: 'Với /24, hai địa chỉ thuộc hai mạng 192.168.1.0 và 192.168.2.0. Nếu dùng đường mặc định, máy gửi tìm MAC của gateway bằng ARP. IP đích vẫn là 192.168.2.20.',
   },
   steps: [
-    'Máy gửi dùng subnet mask của mình để tìm phần mạng của cả IP nguồn và IP đích, rồi so sánh hai kết quả.',
-    'Nếu hai Network ID trùng nhau, máy gửi tìm địa chỉ MAC bằng ARP rồi gửi trực tiếp qua switch.',
-    'Nếu hai Network ID khác nhau, máy gửi chuyển gói tin tới default gateway. Đây là địa chỉ của router trong cùng subnet.',
-    'Router chuyển gói tin tới subnet đích.',
+    { name: 'So sánh Network ID', text: 'Máy gửi dùng subnet mask của mình để tìm phần mạng của cả IP nguồn và IP đích, rồi so sánh hai kết quả.' },
+    { name: 'Trùng thì gửi trực tiếp', text: 'Nếu hai Network ID trùng nhau, máy gửi tìm địa chỉ MAC bằng ARP rồi gửi trực tiếp qua switch.' },
+    { name: 'Khác thì gửi tới gateway', text: 'Nếu hai Network ID khác nhau, máy gửi chuyển gói tin tới default gateway. Đây là địa chỉ của router trong cùng subnet.' },
+    { name: 'Router chuyển tiếp', text: 'Router chuyển gói tin tới subnet đích.' },
+  ],
+  visuals: [
+    { at: 'cac-buoc', Body: DeliveryVisual, caption: 'Hai trường hợp với subnet mask /24. Phần tô màu là Network ID.' },
   ],
   Figure: SubnetBitsFigure,
   caption: 'Ô tô màu là bit của Network ID, ô trống là bit của Host ID. Network ID càng dài thì số địa chỉ dùng được càng ít.',

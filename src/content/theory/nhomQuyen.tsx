@@ -1,4 +1,5 @@
 import { GroupLinksFigure } from '../../figures/theory'
+import { AgdlpVisual } from '../../figures/visuals'
 import type { TheoryTopic } from '../types'
 
 export const nhomQuyen: TheoryTopic = {
@@ -7,12 +8,10 @@ export const nhomQuyen: TheoryTopic = {
   title: 'Phân quyền theo nhóm',
   summary: 'Quyền được cấp cho nhóm. Người dùng nhận quyền thông qua tư cách thành viên của nhóm.',
   related: 'agdlp',
-  problem: (
-    <>
-      <p>Cấp quyền trực tiếp cho từng tài khoản tạo ra số mục quyền bằng số người nhân với số thư mục. Khi một cán bộ chuyển phòng, người quản trị phải sửa quyền trên từng thư mục và dễ để sót quyền cũ.</p>
-      <p>Cần một lớp trung gian gom người dùng theo vai trò.</p>
-    </>
-  ),
+  problem: {
+    issue: 'Cấp quyền trực tiếp cho từng tài khoản tạo ra số mục quyền bằng số người nhân với số thư mục. Khi một cán bộ chuyển phòng, người quản trị phải sửa quyền trên từng thư mục và dễ để sót quyền cũ.',
+    need: 'Cần một lớp trung gian gom người dùng theo vai trò.',
+  },
   concept: (
     <>
       <p>Security group (nhóm bảo mật) gom các tài khoản có cùng vai trò để cấp quyền một lần. Cách này hỗ trợ nguyên tắc least privilege (đặc quyền tối thiểu), trong đó mỗi người chỉ có quyền cần cho công việc.</p>
@@ -25,10 +24,13 @@ export const nhomQuyen: TheoryTopic = {
     answer: 'Với AGDLP, hãy gỡ tài khoản khỏi nhóm Global của phòng cũ và thêm vào nhóm mới. Các nhóm Domain Local vẫn giữ quyền trên thư mục tương ứng.',
   },
   steps: [
-    'Tài khoản được đưa vào nhóm Global theo phòng hoặc chức danh.',
-    'Nhóm Global được đưa vào nhóm Domain Local. Mỗi nhóm Domain Local ứng với một mức quyền trên một tài nguyên.',
-    'Nhóm Domain Local được cấp quyền trên tài nguyên đó.',
-    'Khi cán bộ chuyển phòng, chỉ thay đổi nhóm Global của tài khoản.',
+    { name: 'Tài khoản vào nhóm Global', text: 'Tài khoản được đưa vào nhóm Global theo phòng hoặc chức danh.' },
+    { name: 'Global vào Domain Local', text: 'Nhóm Global được đưa vào nhóm Domain Local. Mỗi nhóm Domain Local ứng với một mức quyền trên một tài nguyên.' },
+    { name: 'Cấp quyền', text: 'Nhóm Domain Local được cấp quyền trên tài nguyên đó.' },
+    { name: 'Khi chuyển phòng', text: 'Khi cán bộ chuyển phòng, chỉ thay đổi nhóm Global của tài khoản.' },
+  ],
+  visuals: [
+    { at: 'cac-buoc', Body: AgdlpVisual, caption: 'Chuỗi AGDLP từ tài khoản tới thư mục. Khi chuyển phòng, chỉ mũi tên đầu tiên thay đổi.' },
   ],
   Figure: GroupLinksFigure,
   caption: 'Bốn người cần truy cập ba thư mục. Mỗi đường nối là một mục cần cấu hình.',

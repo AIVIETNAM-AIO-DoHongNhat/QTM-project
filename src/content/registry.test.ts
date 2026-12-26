@@ -25,6 +25,19 @@ it('mỗi bài lý thuyết có câu hỏi, lời giải và bảng đủ cột'
   }
 })
 
+it('mỗi bài lý thuyết có tình huống, bước có tên và hình minh họa kèm chú thích', () => {
+  for (const topic of theoryGroups.flatMap((group) => group.topics)) {
+    expect(topic.problem.issue.trim(), topic.id).not.toBe('')
+    expect(topic.problem.need.trim(), topic.id).not.toBe('')
+    for (const step of topic.steps) {
+      expect(step.name.trim(), topic.id).not.toBe('')
+      expect(step.text.trim(), topic.id).not.toBe('')
+    }
+    expect(topic.visuals?.length, topic.id).toBeGreaterThan(0)
+    for (const visual of topic.visuals ?? []) expect(visual.caption.trim(), topic.id).not.toBe('')
+  }
+})
+
 it('bản đồ môn học có đủ 16 cặp, mỗi bài thuộc một lớp', () => {
   const pairs = lessonPairs.flatMap((layer) => layer.pairs)
   expect(pairs).toHaveLength(16)

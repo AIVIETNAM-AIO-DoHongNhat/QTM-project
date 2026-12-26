@@ -23,13 +23,14 @@ const entries = (['theory', 'project'] as const)
           t.title,
           t.summary,
           t.caption,
+          t.visuals?.map((v) => v.caption),
           'checks' in t
             ? [t.checks.map((c) => [c.device, c.commands, c.purpose]), t.facts.map((f) => [f.term, f.detail])]
             : [
-                t.problem,
+                [t.problem.issue, t.problem.need],
                 t.concept,
                 t.stepsTitle,
-                t.steps,
+                t.steps.map((s) => [s.name, s.text]),
                 t.table.title,
                 t.table.rows,
                 t.duties,

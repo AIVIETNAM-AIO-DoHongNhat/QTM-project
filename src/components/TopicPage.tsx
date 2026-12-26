@@ -1,7 +1,7 @@
 import { type CSSProperties, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { areas, findTopic, groupName, groupOf, layerOf, lessonNumber, otherArea, topicsOf, topicUrl } from '../content/registry'
-import type { Area, ProjectTopic, TheoryTopic, Topic } from '../content/types'
+import type { Area, ProjectTopic, TheoryTopic, Topic, Visual } from '../content/types'
 import { useDone } from '../lib/store'
 import { CommandLine } from './CommandLine'
 import { DataTable } from './controls'
@@ -37,9 +37,31 @@ function Figure({ topic, number }: { topic: Topic; number: number }) {
         <topic.Figure />
       </div>
       <figcaption>
-        <b>Hình {number}.</b> {topic.caption}
+        <b>Hình {topic.visuals ? `${number}.1` : number}.</b> {topic.caption}
       </figcaption>
     </figure>
+  )
+}
+
+/** Các hình minh họa thuộc một phần của bài, đánh số tiếp sau hình tương tác. */
+function Visuals({ topic, number, at }: { topic: Topic; number: number; at: Visual['at'] }) {
+  return topic.visuals?.map(
+    ({ at: place, Body, caption }, i) =>
+      place === at && (
+        <figure key={i} className="shot">
+          <div className="fig">
+            <div className="vis">
+              <Body />
+            </div>
+          </div>
+          <figcaption>
+            <b>
+              Hình {number}.{i + 2}.
+            </b>{' '}
+            {caption}
+          </figcaption>
+        </figure>
+      ),
   )
 }
 
@@ -49,7 +71,12 @@ function TheoryBody({ topic, number }: { topic: TheoryTopic; number: number }) {
       <div className="foundation txt">
         <section id="tinh-huong">
           <h2>Tình huống</h2>
-          {topic.problem}
+          <dl className="case">
+            <dt>Vấn đề</dt>
+            <dd>{topic.problem.issue}</dd>
+            <dt>Yêu cầu</dt>
+            <dd>{topic.problem.need}</dd>
+          </dl>
         </section>
         <section id="khai-niem">
           <h2>Khái niệm cốt lõi</h2>
@@ -59,19 +86,25 @@ function TheoryBody({ topic, number }: { topic: TheoryTopic; number: number }) {
       <Figure topic={topic} number={number} />
       <section id="cac-buoc" className="txt">
         <h2>{topic.stepsTitle}</h2>
+        <Visuals topic={topic} number={number} at="cac-buoc" />
         <ol className={topic.steps.length > 4 ? 'steps rows' : 'steps'} style={{ '--n': topic.steps.length > 4 ? 3 : topic.steps.length } as CSSProperties}>
           {topic.steps.map((s, i) => (
-            <li key={i}>{s}</li>
+            <li key={i}>
+              <b>{s.name}</b>
+              <p>{s.text}</p>
+            </li>
           ))}
         </ol>
       </section>
       <section id="bang">
         <h2>{topic.table.title}</h2>
+        <Visuals topic={topic} number={number} at="bang" />
         <DataTable head={topic.table.head} rows={topic.table.rows} />
       </section>
       <div className="wrap-up">
         <section id="nhiem-vu">
           <h2>Nhiệm vụ của người quản trị</h2>
+          <Visuals topic={topic} number={number} at="nhiem-vu" />
           <ul className="duties">
             {topic.duties.map((d, i) => (
               <li key={i}>
@@ -104,6 +137,7 @@ function ProjectBody({ topic, number }: { topic: ProjectTopic; number: number })
       <Figure topic={topic} number={number} />
       <section id="thong-so">
         <h2>Thông số và lý do</h2>
+        <Visuals topic={topic} number={number} at="thong-so" />
         <dl className="facts">
           {topic.facts.map((f) => (
             <div key={f.term}>

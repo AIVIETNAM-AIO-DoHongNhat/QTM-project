@@ -1,4 +1,5 @@
 import { HttpFigure } from '../../figures/theory'
+import { WebVisual } from '../../figures/visuals'
 import type { TheoryTopic } from '../types'
 
 export const web: TheoryTopic = {
@@ -7,12 +8,10 @@ export const web: TheoryTopic = {
   title: 'Dịch vụ web',
   summary: 'Máy chủ web nhận yêu cầu của trình duyệt và trả về trang qua giao thức HTTP hoặc HTTPS.',
   related: 'web-iis',
-  problem: (
-    <>
-      <p>Thông tin chung cần được nhiều người đọc mà không phải cài phần mềm riêng trên từng máy. HTTP đáp ứng yêu cầu này nhưng truyền dữ liệu ở dạng plaintext, nên người bắt gói tin đọc được nội dung và thông tin đăng nhập.</p>
-      <p>Trang chứa dữ liệu riêng cần thêm mã hóa và xác thực.</p>
-    </>
-  ),
+  problem: {
+    issue: 'Thông tin chung cần được nhiều người đọc mà không phải cài phần mềm riêng trên từng máy. HTTP đáp ứng yêu cầu này nhưng truyền dữ liệu ở dạng plaintext, nên người bắt gói tin đọc được nội dung và thông tin đăng nhập.',
+    need: 'Trang chứa dữ liệu riêng cần thêm mã hóa và xác thực.',
+  },
   concept: (
     <>
       <p>HTTP hoạt động theo cặp request và response. Phản hồi (response) có mã trạng thái, các trường tiêu đề và có thể kèm nội dung.</p>
@@ -25,10 +24,13 @@ export const web: TheoryTopic = {
     answer: 'Máy chủ đã trả lời HTTP. Hãy kiểm tra đường dẫn, tên tệp và vị trí tài nguyên trên đúng website trước khi thay đổi cấu hình mạng.',
   },
   steps: [
-    'Trình duyệt truy vấn DNS để lấy địa chỉ của máy chủ web.',
-    'Trình duyệt mở kết nối tới port 80 (HTTP) hoặc port 443 (HTTPS).',
-    'Trình duyệt gửi request, trong đó trường Host ghi tên trang.',
-    'Máy chủ kiểm tra quyền rồi trả về response.',
+    { name: 'Hỏi DNS', text: 'Trình duyệt truy vấn DNS để lấy địa chỉ của máy chủ web.' },
+    { name: 'Mở kết nối', text: 'Trình duyệt mở kết nối tới port 80 (HTTP) hoặc port 443 (HTTPS).' },
+    { name: 'Gửi request', text: 'Trình duyệt gửi request, trong đó trường Host ghi tên trang.' },
+    { name: 'Nhận response', text: 'Máy chủ kiểm tra quyền rồi trả về response.' },
+  ],
+  visuals: [
+    { at: 'cac-buoc', Body: WebVisual, caption: 'Các lượt trao đổi khi mở một trang. Số trên mũi tên là số của bước bên dưới.' },
   ],
   Figure: HttpFigure,
   caption: 'Dữ liệu mà người bắt gói tin trên đường truyền thu được khi dùng HTTP và HTTPS.',

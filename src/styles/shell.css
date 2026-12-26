@@ -121,8 +121,7 @@
   color: var(--pri);
 }
 .toc a.active {
-  box-shadow: inset 3px 0 var(--pri);
-  background: var(--t1);
+  background: var(--t2);
   color: var(--pri);
   font-weight: 600;
 }

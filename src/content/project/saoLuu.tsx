@@ -1,4 +1,5 @@
 import { RecoveryFigure } from '../../figures/project'
+import { BackupPathVisual } from '../../figures/visuals'
 import type { ProjectTopic } from '../types'
 
 export const saoLuu: ProjectTopic = {
@@ -9,6 +10,9 @@ export const saoLuu: ProjectTopic = {
   related: 'sao-luu',
   Figure: RecoveryFigure,
   caption: 'Quan hệ giữa sự cố, nguồn khôi phục và thao tác khôi phục.',
+  visuals: [
+    { at: 'thong-so', Body: BackupPathVisual, caption: 'Nơi lưu bản sao của dữ liệu và của Domain Controller.' },
+  ],
   facts: [
     {
       term: 'Dữ liệu trên FS01',

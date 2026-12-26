@@ -1,0 +1,710 @@
+/* ---------- hình minh họa tĩnh (src/figures/visuals.tsx) ---------- */
+.vis {
+  container-type: inline-size;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.shot + * {
+  margin-top: 28px;
+}
+.vis small {
+  display: block;
+  color: var(--mut);
+}
+
+/* Một thiết bị đứng riêng: hình bên trái, tên bên phải. */
+.v-node {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.v-pic {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 46px;
+}
+.v-node em {
+  display: block;
+  font-size: var(--s1);
+  font-style: normal;
+  font-weight: 600;
+  color: var(--pri);
+}
+.v-node b {
+  display: block;
+}
+.v-node small {
+  margin-top: 2px;
+}
+.v-node small code {
+  display: block;
+}
+.v-gate {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--fill);
+  color: #fff;
+  font-size: var(--s1);
+  font-weight: 600;
+}
+.v-gate.ghost {
+  border: 1.5px dashed var(--edge-ui);
+  background: none;
+  color: var(--mut);
+}
+
+/* Chuỗi thiết bị nối bằng mũi tên, xếp ngang khi đủ chỗ. */
+.v-flow {
+  display: flex;
+}
+.v-flow > .v-node {
+  flex: 1.8 1 0;
+  min-width: 0;
+  display: block;
+  text-align: center;
+}
+.v-flow .v-pic {
+  margin: 0 auto 8px;
+}
+.v-arrow {
+  position: relative;
+  flex: 1 1 0;
+  height: 46px;
+  font-size: var(--s1);
+  font-weight: 500;
+  color: var(--mut);
+}
+.v-arrow i {
+  position: absolute;
+  inset: 22px 3px auto;
+  height: 2px;
+  background: var(--edge-ui);
+}
+.v-arrow i::before,
+.v-arrow i::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  border: 5px solid transparent;
+}
+.v-arrow i::after {
+  right: -2px;
+  border-left: 8px solid var(--edge-ui);
+  border-right: 0;
+}
+.v-arrow i::before {
+  left: -2px;
+  border-right: 8px solid var(--edge-ui);
+  border-left: 0;
+}
+.v-arrow.to i::before,
+.v-arrow.back i::after {
+  content: none;
+}
+.v-arrow span {
+  position: absolute;
+  left: 50%;
+  bottom: 27px;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.v-arrow .sub {
+  top: 27px;
+  bottom: auto;
+}
+
+/* Hai trường hợp đặt cạnh nhau. */
+.v-panels {
+  display: grid;
+  gap: 24px;
+}
+.v-panel {
+  container-type: inline-size;
+  min-width: 0;
+}
+.v-panel h3 {
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.v-panel > p {
+  margin-top: 14px;
+  color: var(--mut);
+}
+@container (min-width: 640px) {
+  .v-panels:not(.stack) {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+/* Hẹp thì xếp dọc. Chuỗi bốn thiết bị cần khung rộng hơn chuỗi hai, ba thiết bị. */
+@container (max-width: 339px) {
+  .v-flow:not(.n4, .short) { flex-direction: column; }
+  .v-flow:not(.n4, .short) > .v-node { flex: none; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; text-align: left; }
+  .v-flow:not(.n4, .short) .v-pic { margin: 0; }
+  .v-flow:not(.n4, .short) > .v-arrow { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; height: auto; min-height: 40px; padding-left: 66px; }
+  .v-flow:not(.n4, .short) > .v-arrow i { inset: 5px auto 5px 25px; width: 2px; height: auto; }
+  .v-flow:not(.n4, .short) > .v-arrow i::after { inset: auto auto -2px -4px; border: 5px solid transparent; border-top: 8px solid var(--edge-ui); border-bottom: 0; }
+  .v-flow:not(.n4, .short) > .v-arrow i::before { inset: -2px auto auto -4px; border: 5px solid transparent; border-bottom: 8px solid var(--edge-ui); border-top: 0; }
+  .v-flow:not(.n4, .short) > .v-arrow span { position: static; translate: none; }
+}
+@container (max-width: 559px) {
+  .v-flow.n4:not(.short) { flex-direction: column; }
+  .v-flow.n4:not(.short) > .v-node { flex: none; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; text-align: left; }
+  .v-flow.n4:not(.short) .v-pic { margin: 0; }
+  .v-flow.n4:not(.short) > .v-arrow { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; height: auto; min-height: 40px; padding-left: 66px; }
+  .v-flow.n4:not(.short) > .v-arrow i { inset: 5px auto 5px 25px; width: 2px; height: auto; }
+  .v-flow.n4:not(.short) > .v-arrow i::after { inset: auto auto -2px -4px; border: 5px solid transparent; border-top: 8px solid var(--edge-ui); border-bottom: 0; }
+  .v-flow.n4:not(.short) > .v-arrow i::before { inset: -2px auto auto -4px; border: 5px solid transparent; border-bottom: 8px solid var(--edge-ui); border-top: 0; }
+  .v-flow.n4:not(.short) > .v-arrow span { position: static; translate: none; }
+  .v-flow.n4.short { font-size: 13px; }
+}
+
+/* Kiểm tra từ tầng thấp lên. */
+.v-ladder li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 0 14px;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 6px;
+}
+.v-ladder li + li {
+  margin-top: 4px;
+}
+.v-ladder li {
+  background: var(--card);
+}
+.v-ladder i {
+  grid-row: span 2;
+  font-style: normal;
+  font-size: var(--s5);
+  font-weight: 600;
+  text-align: center;
+  color: var(--mut);
+}
+.v-ladder span {
+  color: var(--mut);
+}
+.v-ladder .on {
+  background: var(--t2);
+}
+.v-ladder .on i,
+.v-ladder .on b {
+  color: var(--pri);
+}
+@container (min-width: 460px) {
+  .v-ladder li {
+    grid-template-columns: 28px 9.5em 1fr;
+  }
+  .v-ladder i {
+    grid-row: auto;
+  }
+}
+
+/* Hai sơ đồ của cùng một mạng. */
+.v-svg {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  font-family: var(--sans);
+}
+.v-svg text {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+.v-svg .s {
+  font-size: 13px;
+  font-weight: 400;
+  fill: var(--mut);
+}
+.v-svg .ip {
+  font: 500 13px var(--mono);
+  fill: var(--pri);
+}
+.v-svg .wire {
+  fill: none;
+  stroke: var(--edge-ui);
+  stroke-width: 2;
+}
+.v-svg .area {
+  fill: var(--t1);
+  stroke: var(--t3);
+}
+
+/* So sánh phần mạng của hai địa chỉ. */
+.v-addr {
+  margin-bottom: 20px;
+}
+.v-addr p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 3px;
+}
+.v-addr span {
+  width: 5em;
+  color: var(--mut);
+}
+.v-addr p code {
+  padding: 0;
+  background: none;
+  font-size: 16px;
+}
+.v-addr mark {
+  margin-right: 1px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--t2);
+  color: var(--deep);
+}
+.v-addr.differ p + p mark {
+  background: var(--bad-t);
+  color: var(--bad);
+}
+
+/* Dòng khớp dài nhất trong bảng định tuyến. */
+.v-lookup > p {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.v-lookup li {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+.v-lookup li > i {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.v-lookup li code {
+  padding: 0;
+  background: none;
+}
+.v-lookup u {
+  display: block;
+  height: 100%;
+  background: var(--t3);
+}
+.v-lookup li > span {
+  grid-column: 1/-1;
+  color: var(--mut);
+}
+.v-lookup .win {
+  border-radius: 6px;
+  border-color: transparent;
+  background: var(--t2);
+}
+.v-lookup .win + li {
+  border-color: transparent;
+}
+.v-lookup .win > i {
+  background: var(--surface);
+}
+.v-lookup .win u {
+  background: var(--fill);
+}
+.v-lookup .win > span {
+  color: var(--pri);
+  font-weight: 600;
+}
+.v-lookup .off code {
+  color: var(--mut);
+  text-decoration: line-through;
+}
+@container (min-width: 560px) {
+  .v-lookup li {
+    grid-template-columns: 9.5em 1fr 14em;
+  }
+  .v-lookup li > span {
+    grid-column: auto;
+  }
+}
+
+/* Thời hạn lease. */
+.v-lease {
+  position: relative;
+  height: 94px;
+  margin-inline: 20px;
+}
+.v-lease .track {
+  display: flex;
+  height: 34px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.v-lease u {
+  display: grid;
+  place-items: center;
+  font-size: var(--s1);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.2;
+  background: var(--t2);
+  color: var(--deep);
+}
+.v-lease u:nth-child(2) {
+  background: var(--t3);
+  color: var(--ink);
+}
+.v-lease u:nth-child(3) {
+  background: var(--bad-fill);
+}
+.v-lease .mark {
+  position: absolute;
+  top: 24px;
+  translate: -50% 0;
+  text-align: center;
+  white-space: nowrap;
+}
+.v-lease .mark i {
+  display: block;
+  width: 26px;
+  margin: 0 auto 2px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+  font-style: normal;
+  font-size: var(--s1);
+  font-weight: 600;
+  line-height: 22px;
+}
+.v-lease small {
+  margin: 0;
+}
+@container (max-width: 480px) {
+  .v-lease {
+    height: 112px;
+  }
+  .v-lease .track {
+    height: 52px;
+  }
+  .v-lease u {
+    align-items: start;
+    padding-top: 7px;
+  }
+  .v-lease .mark {
+    top: 41px;
+  }
+  .v-lease .mark:nth-of-type(4) {
+    translate: -62% 0;
+  }
+  .v-lease .mark b {
+    font-size: 12px;
+  }
+  .v-lease small span {
+    display: none;
+  }
+}
+
+/* Một nguồn, nhiều đích. */
+.v-split {
+  display: grid;
+  gap: 16px;
+}
+.v-split li {
+  position: relative;
+  padding: 8px 0 8px 48px;
+}
+.v-split li + li {
+  border-top: 1px solid var(--line);
+}
+/* Mũi tên từ nguồn tới từng đích. */
+.v-split li::before,
+.v-split li::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+}
+.v-split li::before {
+  width: 32px;
+  height: 2px;
+  background: var(--edge-ui);
+}
+.v-split li::after {
+  left: 32px;
+  margin-top: -4px;
+  border: 5px solid transparent;
+  border-left: 8px solid var(--edge-ui);
+  border-right: 0;
+}
+@container (min-width: 620px) {
+  .v-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .v-split:has(> .v-node) {
+    grid-template-columns: 300px 300px;
+    justify-content: center;
+  }
+}
+
+/* Khối lồng nhau. */
+.v-box {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+.v-box > b {
+  display: block;
+  margin-bottom: 12px;
+}
+.v-box > div {
+  display: grid;
+  gap: 12px;
+}
+.v-box.l1 {
+  border-color: var(--t3);
+  background: var(--t1);
+}
+.v-box.l2 {
+  background: var(--surface);
+}
+@container (max-width: 619px) {
+  .v-box.l3 > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .v-box.l3 .v-node {
+    display: block;
+    text-align: center;
+  }
+  .v-box.l3 .v-pic {
+    margin: 0 auto 4px;
+  }
+}
+@container (min-width: 620px) {
+  .v-box.l1 > div {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.06fr);
+  }
+  .v-box.l1 .v-box.l2:first-child > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .v-box.l1 .l2:first-child > div > .v-node {
+    grid-column: 1/-1;
+  }
+}
+
+/* Khối dữ liệu trên từng ổ. */
+.v-raid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 20px;
+}
+.v-raid > li {
+  text-align: center;
+}
+.v-raid > li > div {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+.v-raid ol {
+  display: grid;
+  gap: 3px;
+  flex: 0 1 44px;
+  padding: 4px;
+  border: 1.5px solid var(--edge-ui);
+  border-radius: 6px;
+}
+.v-raid ol li {
+  border-radius: 3px;
+  background: var(--t2);
+  color: var(--deep);
+  font: 500 13px/24px var(--mono);
+}
+.v-raid ol .p {
+  background: var(--gold);
+  color: #12203a;
+}
+.v-raid .pairs ol:nth-child(3) {
+  margin-left: 8px;
+}
+@container (min-width: 620px) {
+  .v-raid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Quy tắc 3-2-1. */
+.v-321 {
+  display: grid;
+  gap: 14px;
+}
+.v-321 ul {
+  display: grid;
+  gap: 4px;
+}
+.v-321 li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.v-321 li b {
+  font-size: var(--s6);
+  line-height: 1.3;
+  color: var(--pri);
+}
+@container (min-width: 620px) {
+  .v-321 {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .v-321 .v-box:first-child > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .v-321 ul {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+}
+
+/* Dung lượng mỗi bản sao lưu trong tuần. */
+.v-week {
+  display: grid;
+  gap: 24px 32px;
+}
+.v-week section > div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.v-week span {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 112px;
+  text-align: center;
+}
+.v-week i {
+  flex-shrink: 0;
+  border: 1.5px solid var(--t3);
+  border-radius: 4px 4px 0 0;
+}
+.v-week i.on {
+  border-color: var(--fill);
+  background: var(--fill);
+}
+.v-week p {
+  margin-top: 4px;
+  color: var(--mut);
+}
+@container (min-width: 560px) {
+  .v-week {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Dải địa chỉ của scope. */
+.v-scope + .v-scope {
+  margin-top: 28px;
+}
+.v-scope .track {
+  position: relative;
+  height: 32px;
+  margin-top: 10px;
+  border-radius: 6px;
+  background: var(--line);
+}
+.v-scope u {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+  background: var(--fill);
+  color: #fff;
+  font-size: var(--s1);
+  font-weight: 500;
+  text-decoration: none;
+}
+.v-scope .track i {
+  position: absolute;
+  inset-block: -4px;
+  width: 6px;
+  translate: -50% 0;
+  border: 1px solid var(--surface);
+  border-radius: 3px;
+  background: var(--gold);
+}
+.v-scope .ends {
+  position: relative;
+  height: 20px;
+  margin-top: 5px;
+}
+.v-scope .ends:has(.pin) {
+  height: 44px;
+}
+.v-scope .ends code {
+  position: absolute;
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--mut);
+}
+.v-scope .ends .end {
+  translate: -100% 0;
+}
+/* Nhãn địa chỉ giữ riêng nằm ở dòng dưới, nối với vạch trên thanh bằng một nét mảnh. */
+.v-scope .ends .pin {
+  top: 22px;
+  translate: -5px 0;
+  color: var(--ink);
+}
+.v-scope .ends .pin::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  bottom: 100%;
+  width: 2px;
+  height: 23px;
+  background: var(--gold);
+}
+
+/* Từng phần của tên nhóm. */
+.v-name {
+  display: grid;
+  grid-template-columns: minmax(102px, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.v-name + .v-name {
+  margin-top: 24px;
+}
+.v-name code {
+  display: block;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: var(--t2);
+  color: var(--deep);
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+}
+.v-name small {
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* Sơ đồ trao đổi theo thời gian. */
+.v-seq {
+  max-width: 500px;
+  margin: auto;
+}

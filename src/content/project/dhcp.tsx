@@ -1,4 +1,5 @@
 import { RelayFigure } from '../../figures/project'
+import { ScopeVisual } from '../../figures/visuals'
 import type { ProjectTopic } from '../types'
 
 export const dhcp: ProjectTopic = {
@@ -9,6 +10,9 @@ export const dhcp: ProjectTopic = {
   related: 'dhcp',
   Figure: RelayFigure,
   caption: 'Quá trình DORA qua R2. Gói broadcast dừng tại R2, sau đó R2 gửi unicast tới DC02.',
+  visuals: [
+    { at: 'thong-so', Body: ScopeVisual, caption: 'Phần tô xanh là dải cấp phát, phần xám không được cấp. Vạch vàng là địa chỉ giữ riêng cho một máy trạm.' },
+  ],
   facts: [
     {
       term: 'DHCP Relay',

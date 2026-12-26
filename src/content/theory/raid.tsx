@@ -1,4 +1,5 @@
 import { RaidFigure } from '../../figures/theory'
+import { ArraysVisual } from '../../figures/visuals'
 import type { TheoryTopic } from '../types'
 
 export const raid: TheoryTopic = {
@@ -7,12 +8,10 @@ export const raid: TheoryTopic = {
   title: 'Lưu trữ chịu lỗi bằng RAID',
   summary: 'RAID ghép nhiều ổ đĩa thành một khối lưu trữ để tăng tốc độ hoặc duy trì dữ liệu khi có ổ hỏng.',
   related: 'c02-pool',
-  problem: (
-    <>
-      <p>Khi máy chủ lưu dữ liệu trên một ổ đĩa, ổ hỏng làm mất dữ liệu và dừng dịch vụ cho đến khi thay ổ và khôi phục xong.</p>
-      <p>Dữ liệu cần được ghi lên nhiều ổ để hệ thống vẫn đọc được khi một ổ hỏng.</p>
-    </>
-  ),
+  problem: {
+    issue: 'Khi máy chủ lưu dữ liệu trên một ổ đĩa, ổ hỏng làm mất dữ liệu và dừng dịch vụ cho đến khi thay ổ và khôi phục xong.',
+    need: 'Dữ liệu cần được ghi lên nhiều ổ để hệ thống vẫn đọc được khi một ổ hỏng.',
+  },
   concept: (
     <>
       <p>RAID (Redundant Array of Independent Disks) phân bố dữ liệu trên nhiều ổ vật lý. Mỗi cách phân bố gọi là một RAID level.</p>
@@ -25,10 +24,13 @@ export const raid: TheoryTopic = {
     answer: 'Dung lượng là (3 − 1) × 2 = 4 TB trước khi định dạng. Parity giúp phục hồi khi hỏng một ổ. Muốn lấy lại tệp đã xóa, cần phiên bản trước hoặc bản sao lưu.',
   },
   steps: [
-    'RAID 0 chia dữ liệu thành các stripe và ghi song song lên các ổ. Một ổ hỏng làm mất toàn bộ dữ liệu.',
-    'RAID 1 ghi cùng một dữ liệu lên hai ổ (mirror).',
-    'RAID 5 ghi thêm parity (thông tin chẵn lẻ). Dữ liệu của ổ hỏng được tính lại từ các ổ còn lại.',
-    'RAID 10 chia dải dữ liệu trên các cặp ổ đã nhân bản. Hỏng cả hai ổ trong cùng một cặp sẽ làm mất dữ liệu.',
+    { name: 'Chia dải', text: 'RAID 0 chia dữ liệu thành các stripe và ghi song song lên các ổ. Một ổ hỏng làm mất toàn bộ dữ liệu.' },
+    { name: 'Nhân bản', text: 'RAID 1 ghi cùng một dữ liệu lên hai ổ (mirror).' },
+    { name: 'Chia dải và parity', text: 'RAID 5 ghi thêm parity (thông tin chẵn lẻ). Dữ liệu của ổ hỏng được tính lại từ các ổ còn lại.' },
+    { name: 'Nhân bản rồi chia dải', text: 'RAID 10 chia dải dữ liệu trên các cặp ổ đã nhân bản. Hỏng cả hai ổ trong cùng một cặp sẽ làm mất dữ liệu.' },
+  ],
+  visuals: [
+    { at: 'cac-buoc', Body: ArraysVisual, caption: 'Mỗi khung là một ổ. A1 và A2 là hai phần của khối A. Ô vàng P là parity.' },
   ],
   Figure: RaidFigure,
   caption: 'Bấm vào một ổ để mô phỏng hỏng ổ, bấm lại để thay ổ. Khối vàng P là parity.',
