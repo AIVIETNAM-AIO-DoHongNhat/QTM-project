@@ -1,0 +1,279 @@
+/* ---------- nền chung ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  /* Thanh trên cùng luôn hiện, nên đích cuộn phải nằm dưới nó. */
+  scroll-padding-top: calc(var(--bar) + 20px);
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: var(--s3) / 1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+body.locked,
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure,
+ol,
+ul,
+pre {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--s5);
+  line-height: 1.35;
+}
+a {
+  color: var(--pri);
+  text-decoration: none;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+svg,
+img {
+  display: block;
+}
+b,
+strong {
+  font-weight: 600;
+}
+small {
+  font-size: var(--s1);
+}
+code {
+  font: 0.9em var(--mono);
+  overflow-wrap: anywhere;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+main:focus,
+section:focus,
+figure:focus {
+  outline: none;
+}
+/* Đổi nền sáng/tối: nền mới lan ra từ nút, xem switchTheme trong lib/store.ts. */
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: reveal 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+@keyframes reveal {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(var(--reach) at var(--x) var(--y));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- chi tiết dùng nhiều nơi ---------- */
+.in {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3.4vw, 40px);
+}
+.tick {
+  width: 18px;
+  flex: none;
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--mut);
+}
+.icon-btn:hover {
+  background: var(--t2);
+  color: var(--pri);
+}
+@media (pointer: coarse) {
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 18px;
+  border-radius: var(--r);
+  background: var(--fill);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: background 0.15s;
+}
+.btn small {
+  display: block;
+  font-weight: 400;
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--fill), #000 18%);
+}
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+progress::-webkit-progress-value {
+  background: var(--pri);
+}
+progress::-moz-progress-bar {
+  background: var(--pri);
+}
+kbd {
+  font: 12px var(--mono);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+}
+
+/* ---------- bảng dữ liệu ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.55;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 16px;
+}
+thead th {
+  font-size: var(--s1);
+  font-weight: 600;
+  color: var(--mut);
+  border-bottom: 1px solid var(--line);
+}
+tbody tr + tr td {
+  border-top: 1px solid var(--line);
+}
+td:first-child {
+  font-weight: 600;
+}
+.line {
+  display: block;
+  white-space: nowrap;
+}
+.cmp td:nth-child(2) {
+  font: 14px/1.65 var(--mono);
+}
+.cmp td:first-child,
+.cmp td:last-child {
+  white-space: nowrap;
+}
+
+/* ---------- lệnh và cấu hình ---------- */
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font: 14px/1.65 var(--mono);
+}
+.command-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 2px 4px 2px 14px;
+  border-radius: var(--r);
+  background: var(--code-bg);
+}
+.command-line + .command-line {
+  margin-top: 6px;
+}
+.command-line code {
+  font: 14px/1.6 var(--mono);
+  color: var(--code-ink);
+  white-space: pre-wrap;
+}
+.command-line button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--code-mut);
+}
+.command-line button:hover {
+  color: #fff;
+}
+.command-line button:focus-visible {
+  outline-color: #9bb8ff;
+  outline-offset: -3px;
+}
+.command-line [role='status']:not(:empty) {
+  grid-column: 1/-1;
+  padding-bottom: 6px;
+  font-size: var(--s1);
+  color: var(--code-mut);
+}

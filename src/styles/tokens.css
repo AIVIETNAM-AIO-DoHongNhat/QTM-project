@@ -1,0 +1,98 @@
+:root {
+  --sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --s1: 13px;
+  --s2: 14px;
+  --s3: 16px;
+  --s4: 18px;
+  --s5: 22px;
+  --s6: 28px;
+  --s7: 40px;
+
+  --r: 10px;
+  --bar: 72px;
+
+  color-scheme: light;
+  /* Nền trang, mặt giấy, ô nhỏ nằm trong mặt giấy. */
+  --canvas: #f6f8fd;
+  --surface: #fff;
+  --card: #f7f9fb;
+  --ink: #101e40;
+  --mut: #55637a;
+  --line: #dfe5f0;
+  /* Viền của nút và ô nhập, đậm hơn đường kẻ thường. */
+  --edge-ui: #7f8da3;
+
+  /* Màu nhấn: nút, liên kết, mục đang chọn. */
+  --pri: #245beb;
+  --fill: #245beb;
+  --fill-2: #5c82e6;
+  --deep: #12389f;
+  --t1: #f3f6fd;
+  --t2: #e4ebfc;
+  --t3: #b9c8ee;
+
+  --ok: #0f7048;
+  --gold: #f4b52e;
+  --focus: #245beb;
+  --bad: #b3321f;
+  --bad-fill: #b3321f;
+  --bad-t: #fcebe7;
+
+  --code-bg: #14213a;
+  --code-ink: #e8eefb;
+  --code-mut: #a9b8d3;
+
+  --shadow: 0 16px 48px #12203a33;
+
+  /* Mỗi lớp mạng một màu, như vỏ cáp trong tủ mạng. */
+  --l0: #5b6b82;
+  --l1: #0f7b6c;
+  --l2: #a35a00;
+  --l3: #8a3a8f;
+  --l4: #b0412e;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0f1726;
+  --surface: #162033;
+  --card: #1d2a41;
+  --ink: #e7edf6;
+  --mut: #a3b2c9;
+  --line: #2c3b55;
+  --edge-ui: #6f82a1;
+
+  --pri: #9bb8ff;
+  --fill: #2f5fdb;
+  --fill-2: #7ea0f5;
+  --deep: #c9d8ff;
+  --t1: #1a2740;
+  --t2: #22345a;
+  --t3: #3b5287;
+
+  --ok: #66cf9f;
+  --focus: #9bb8ff;
+  --bad: #ff9d8a;
+  --bad-fill: #b93d29;
+  --bad-t: #43262a;
+
+  --code-bg: #0a111e;
+  --code-ink: #dfe8f8;
+  --code-mut: #93a4c0;
+
+  --shadow: 0 16px 48px #0008;
+
+  --l0: #a3b2c9;
+  --l1: #5fc7b5;
+  --l2: #e3a75b;
+  --l3: #d79bdd;
+  --l4: #f1957f;
+}
+
+[data-layer='0'] { --layer: var(--l0); }
+[data-layer='1'] { --layer: var(--l1); }
+[data-layer='2'] { --layer: var(--l2); }
+[data-layer='3'] { --layer: var(--l3); }
+[data-layer='4'] { --layer: var(--l4); }

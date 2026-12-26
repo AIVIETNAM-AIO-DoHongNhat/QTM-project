@@ -1,0 +1,26 @@
+import { RelayFigure } from '../../figures/project'
+import type { ProjectTopic } from '../types'
+
+export const dhcp: ProjectTopic = {
+  id: 'dhcp-relay',
+  nav: 'DHCP và Relay',
+  title: 'DHCP qua router với DHCP Relay',
+  summary: 'Máy trạm và máy chủ DHCP của hệ thống C02 nằm ở hai subnet khác nhau, nên router thực hiện chức năng DHCP Relay.',
+  related: 'dhcp',
+  Figure: RelayFigure,
+  caption: 'Quá trình DORA qua R2. Gói broadcast dừng tại R2, sau đó R2 gửi unicast tới DC02.',
+  facts: [
+    {
+      term: 'DHCP Relay',
+      detail: (
+        <>
+          Lệnh <code>ip helper-address 10.2.10.11</code> trên interface LAN của R1 và R2. Dòng thứ hai trỏ tới <code>10.2.10.10</code> để dự phòng.
+        </>
+      ),
+    },
+    { term: 'Hai scope', detail: 'LAN-LDTM phục vụ 10.2.20.0/24. LAN-NGHIEPVU phục vụ 10.2.30.0/24. Địa chỉ được cấp từ .21 đến .200 với lease 8 ngày.' },
+    { term: 'Reservation', detail: 'C02-P1-WS01 luôn nhận 10.2.20.50 theo địa chỉ MAC.' },
+    { term: 'Dự phòng', detail: 'DHCP Failover giữa DC02 và DC01 ở chế độ Load balance, mỗi máy xử lý khoảng 50% yêu cầu.' },
+  ],
+  checks: [{ device: 'Máy trạm', commands: ['ipconfig /all'], purpose: 'Kiểm tra địa chỉ được cấp, gateway, máy chủ DNS và dòng DHCP Server. Đối chiếu với scope của mạng đang dùng.' }],
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Học quản trị mạng bằng sơ đồ tương tác. Mỗi bài lý thuyết đi cùng phần áp dụng trên hệ thống mô phỏng C02." />
+    <link rel="icon" href="./mark.svg" />
+    <title>Quản trị mạng</title>
+    <script>
+      // Đặt màu trước khi vẽ để trang không nháy khi tải lại.
+      try { document.documentElement.dataset.theme = localStorage.getItem('qtm-theme') === 'dark' ? 'dark' : 'light' } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
