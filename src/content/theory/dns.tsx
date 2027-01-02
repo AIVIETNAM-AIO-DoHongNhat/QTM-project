@@ -6,49 +6,47 @@ export const dns: TheoryTopic = {
   id: 'dns',
   nav: 'DNS',
   title: 'Phân giải tên bằng DNS',
-  summary: 'DNS ánh xạ tên miền sang địa chỉ IP và ngược lại.',
+  summary: 'DNS (Domain Name System) là hệ thống phân giải tên miền sang địa chỉ IP và ngược lại.',
   related: 'zone-dns',
-  problem: {
-    issue: 'Máy tính liên lạc bằng địa chỉ IP, trong khi người dùng nhớ tên. Tệp hosts trên từng máy ánh xạ được tên sang địa chỉ, nhưng phải sửa thủ công trên mọi máy khi có thay đổi.',
-    need: 'Cần một hệ thống tra cứu tập trung, trong đó mỗi tổ chức tự quản lý phần tên của mình.',
-  },
-  concept: (
-    <>
-      <p>DNS (Domain Name System) tổ chức tên miền theo cấp, đọc từ phải sang trái.</p>
-      <p>Phần không gian tên do một máy chủ quản lý gọi là zone. Mỗi zone chứa các bản ghi (record).</p>
-    </>
-  ),
-  stepsTitle: 'Các bước tra cứu tên miền',
-  review: {
-    question: 'Máy chủ vừa đổi IP nhưng một số máy vẫn nhận IP cũ. Nên kiểm tra gì?',
-    answer: 'Đối chiếu bản ghi A trên máy chủ quản lý zone với kết quả ở máy trạm. Bản ghi cũ có thể còn trong bộ nhớ đệm cho đến khi TTL hết hạn.',
-  },
-  steps: [
-    { name: 'Tìm trong máy', text: 'Máy trạm tìm trong DNS cache và tệp hosts.' },
-    { name: 'Hỏi máy chủ DNS', text: 'Nếu chưa có kết quả, máy trạm gửi truy vấn tới máy chủ DNS đã cấu hình.' },
-    { name: 'Lần theo từng cấp', text: 'Máy chủ có thể trả lời từ zone hoặc bộ nhớ đệm. Nếu cần, nó chuyển tiếp truy vấn hoặc lần theo các máy chủ DNS từ gốc đến máy chủ có thẩm quyền.' },
-    { name: 'Lưu kết quả', text: 'Kết quả được lưu trong cache theo thời gian TTL (Time To Live).' },
+  problem: 'Người dùng nhớ tên, còn máy tính dùng địa chỉ IP. Nếu ghi tên vào tệp hosts, mỗi lần thay đổi phải sửa mọi máy.',
+  terms: [
+    { term: 'Zone', text: 'Phần không gian tên do một máy chủ DNS quản lý.' },
+    { term: 'Bản ghi (record)', text: 'Dữ liệu gắn với một tên trong zone.' },
+    { term: 'Truy vấn đệ quy', text: 'Yêu cầu máy chủ DNS trả về câu trả lời cuối cùng.' },
+    { term: 'Truy vấn lặp', text: 'Hỏi lần lượt từng cấp, mỗi cấp chỉ tới cấp dưới.' },
+    { term: 'TTL', text: 'Thời gian giữ kết quả trong bộ nhớ đệm (cache).' },
   ],
-  visuals: [
-    { at: 'cac-buoc', Body: ResolveVisual, caption: 'Trường hợp DNS nội bộ chưa có kết quả và tự lần theo từng cấp. Máy trạm chỉ hỏi một lần.' },
-  ],
-  Figure: DnsNameFigure,
-  caption: 'Quá trình phân giải tên www.example.com. Ô tô màu là phần tên được xử lý ở bước đang chọn.',
-  table: {
+  principle: {
+    lead: 'Máy trạm hỏi một lần, máy chủ DNS nội bộ tìm câu trả lời qua từng cấp.',
+    steps: [
+      { name: 'Hỏi DNS nội bộ', text: 'Khi cache và tệp hosts của máy trạm không có tên cần tìm.' },
+      { name: 'Hỏi root', text: 'Được chỉ tới máy chủ của com.' },
+      { name: 'Hỏi TLD', text: 'Được chỉ tới máy chủ của example.com.' },
+      { name: 'Hỏi máy chủ của miền', text: 'Nhận được địa chỉ IP của www.' },
+      { name: 'Trả kết quả', text: 'Lưu cache theo TTL rồi trả lời máy trạm.' },
+    ],
+  },
+  more: {
     title: 'Các loại bản ghi',
     head: ['Loại', 'Chức năng'],
     rows: [
       ['A', 'Ánh xạ tên sang địa chỉ IPv4'],
-      ['CNAME', 'Khai báo alias (bí danh) cho một tên khác'],
-      ['MX', 'Xác định máy chủ nhận thư của miền'],
-      ['SRV', 'Xác định máy chủ cung cấp một dịch vụ'],
       ['PTR', 'Ánh xạ địa chỉ IP sang tên'],
+      ['CNAME', 'Khai báo bí danh cho một tên khác'],
+      ['MX', 'Chỉ máy chủ nhận thư của miền'],
+      ['NS', 'Chỉ máy chủ DNS quản lý zone'],
+      ['SRV', 'Chỉ máy chủ cung cấp một dịch vụ, ví dụ Domain Controller'],
     ],
   },
-  duties: [
-    'Triển khai ít nhất hai máy chủ DNS.',
-    'Cấu hình máy trong miền Windows chỉ dùng máy chủ DNS nội bộ.',
-    'Trỏ bản ghi MX tới tên có bản ghi A, không trỏ tới CNAME.',
+  Figure: DnsNameFigure,
+  figureAt: 'khai-niem',
+  caption: 'Tên miền là cây phân cấp, đọc từ phải sang trái. Bấm từng cấp để xem nơi quản lý.',
+  visuals: [
+    { at: 'nguyen-ly', Body: ResolveVisual, caption: 'Phân giải www.example.com khi DNS nội bộ chưa có kết quả. Số trên hình là số của bước bên dưới.' },
   ],
-  takeaway: 'Nếu truy cập được bằng IP nhưng gặp lỗi khi dùng tên, hãy so sánh kết quả phân giải tên với địa chỉ thực của máy chủ.',
+  takeaway: 'Truy cập được bằng địa chỉ IP nhưng không được bằng tên thì lỗi nằm ở bước phân giải tên.',
+  review: {
+    question: 'Máy chủ vừa đổi IP nhưng một số máy vẫn nhận IP cũ. Nên kiểm tra gì?',
+    answer: 'Kiểm tra bản ghi A trên máy chủ DNS. Nếu đã đúng, máy trạm còn giữ kết quả cũ trong cache tới khi hết TTL.',
+  },
 }

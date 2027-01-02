@@ -23,6 +23,15 @@ export const ripv2: ProjectTopic = {
  network 172.16.0.0`}</pre>,
     },
     {
+      term: 'Đường tới vùng quản trị',
+      detail: (
+        <>
+          FW01 không chạy RIP. R0 có static route <code>ip route 10.2.40.0 255.255.255.0 10.2.41.2</code> và quảng bá route này bằng lệnh <code>redistribute static metric 1</code>.
+        </>
+      ),
+    },
+    { term: 'Xác thực bản tin RIP', detail: 'Ba router dùng chung một khóa và xác thực bằng MD5 trên các cổng Serial, nên thiết bị lạ không chèn được route giả. Các cổng LAN đặt passive-interface để không gửi bản tin RIP về phía máy trạm.' },
+    {
       term: 'Tác dụng của no auto-summary',
       detail: (
         <>
@@ -32,5 +41,5 @@ export const ripv2: ProjectTopic = {
     },
     { term: 'Chu kỳ cập nhật', detail: 'Mỗi router gửi bảng định tuyến 30 giây một lần.' },
   ],
-  checks: [{ device: 'Router', commands: ['show ip route'], purpose: 'Ký hiệu C là connected (nối trực tiếp), ký hiệu R là route học qua RIP.' }],
+  checks: [{ device: 'Router', commands: ['show ip route', 'show ip protocols'], purpose: 'Trong bảng định tuyến, C là connected, S là static, R là route học qua RIP. Lệnh thứ hai cho biết cổng nào dùng khóa KC-RIP.' }],
 }

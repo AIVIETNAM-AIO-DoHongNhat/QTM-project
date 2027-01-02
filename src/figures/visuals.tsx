@@ -75,25 +75,6 @@ const Panel = ({ title, children }: { title: string; children: ReactNode }) => (
 
 /* ---------- mở đầu ---------- */
 
-const checksByLayer = [
-  ['4', 'Application', 'Phân giải tên, dịch vụ web'],
-  ['3', 'Transport', 'Port của dịch vụ có mở không'],
-  ['2', 'Internet', 'Địa chỉ IP, gateway, lệnh ping'],
-  ['1', 'Network Access', 'Cáp, cổng switch, card mạng'],
-]
-
-export const TroubleshootVisual = () => (
-  <ul className="v-ladder">
-    {checksByLayer.map(([n, layer, what]) => (
-      <li key={n} className={n === '1' ? 'on' : ''}>
-        <i>{n}</i>
-        <b>{layer}</b>
-        <span>{what}</span>
-      </li>
-    ))}
-  </ul>
-)
-
 export const TopologyVisual = () => (
   <Panels>
     <Panel title="Sơ đồ vật lý">
@@ -221,6 +202,34 @@ export const AclPlaceVisual = () => (
     <Arrow />
     <Node kind="srv" name="Đích" />
   </Flow>
+)
+
+export const FirewallPlaceVisual = () => (
+  <Panels stack>
+    <Panel title="Kết nối do vùng được bảo vệ mở">
+      <Flow size={3} short>
+        <Node kind="pc" on name="Máy quản trị" />
+        <Arrow />
+        <Node kind="fw" on name="Tường lửa" />
+        <Arrow dir="both" />
+        <Node kind="srv" name="Máy chủ" />
+      </Flow>
+    </Panel>
+    <Panel title="Kết nối mở từ ngoài vào">
+      {/* Ba thiết bị giữ đúng vị trí của trường hợp trên để so sánh được. */}
+      <Flow size={3} short>
+        <Node kind="pc" name="Máy quản trị">
+          không nhận được
+        </Node>
+        <div className="v-arrow" />
+        <Node kind="fw" on name="Tường lửa">
+          chặn tại đây
+        </Node>
+        <Arrow dir="back" label="mở vào" />
+        <Node kind="srv" name="Máy chủ" />
+      </Flow>
+    </Panel>
+  </Panels>
 )
 
 /* ---------- lớp 2 ---------- */
@@ -382,6 +391,26 @@ export const GpoPartsVisual = () => (
       <p>Theo tài khoản. Người dùng sang máy khác trong miền vẫn nhận.</p>
     </Panel>
   </Panels>
+)
+
+export const LogPathVisual = () => (
+  <Flow size={4}>
+    <Node kind="srv" name="Máy nguồn">
+      ghi vào nhật ký Security
+    </Node>
+    <Arrow label="WEF" />
+    <Node kind="pc" on name="Máy thu thập">
+      lưu vào Forwarded Events
+    </Node>
+    <Arrow />
+    <Node kind="doc" name="Bộ lọc">
+      chọn sự kiện cần chú ý
+    </Node>
+    <Arrow />
+    <Node kind="usr" name="Quản trị viên">
+      nhận cảnh báo
+    </Node>
+  </Flow>
 )
 
 /* ---------- lớp 4 ---------- */
@@ -637,7 +666,7 @@ export const TimeVisual = () => (
     items={[
       { kind: 'srv', name: 'DC02' },
       { kind: 'srv', name: 'SRV01, FS01' },
-      { kind: 'pc', name: 'Hai máy trạm' },
+      { kind: 'pc', name: 'ADM01, hai máy trạm' },
     ]}
   >
     <Node kind="srv" on name="DC01">
@@ -676,6 +705,15 @@ export const BackupPathVisual = () => (
         <Arrow label="21:00" sub="hằng ngày" />
         <Node kind="disk" on name="Volume E">
           vẫn nằm trên FS01
+        </Node>
+      </Flow>
+      <Flow size={2}>
+        <Node kind="dir" name="Volume F và G">
+          C02Data, CaNhan
+        </Node>
+        <Arrow label="28/12/2026" sub="một lần" />
+        <Node kind="disk" on name="Ổ rời K">
+          tháo ra, cất ở laptop khác
         </Node>
       </Flow>
     </Panel>

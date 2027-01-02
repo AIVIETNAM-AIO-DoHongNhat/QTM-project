@@ -1,4 +1,5 @@
 import { RoundedBox } from '@react-three/drei'
+import type { ReactNode } from 'react'
 import { Ground, Label, SceneCanvas, useCompact, Wire, type V3 } from './kit'
 import { usePalette } from './palette'
 
@@ -7,8 +8,8 @@ const hosts = [
   { name: 'Máy 3 (Long)', ip: '192.168.100.13', runs: 'DC02', at: [-1.7, 0, -3.5] },
   { name: 'Máy 4 (Linh)', ip: '192.168.100.14', runs: 'SRV01', at: [1.7, 0, -3.5] },
   { name: 'Máy 5 (An Phú)', ip: '192.168.100.15', runs: 'FS01', at: [5.1, 0, -2.6] },
-  { name: 'Máy 1 (Nhất)', ip: '192.168.100.11', runs: '3 router, 2 máy trạm', at: [0, 0, 3.4] },
-] satisfies { name: string; ip: string; runs: string; at: V3 }[]
+  { name: 'Máy 1 (Nhất)', ip: '192.168.100.11', runs: <>3 router, 2 máy trạm<br />FW01, ADM01</>, at: [0, 0, 3.4] },
+] satisfies { name: string; ip: string; runs: ReactNode; at: V3 }[]
 
 function Laptop({ at }: { at: V3 }) {
   const pal = usePalette()

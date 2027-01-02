@@ -1,7 +1,7 @@
 ﻿import { Check, CopySimple } from './uiIcons'
 import { useEffect, useRef, useState } from 'react'
 
-export function CommandLine({ command }: { command: string }) {
+function CommandLine({ command }: { command: string }) {
   const [state, setState] = useState<'ready' | 'copied' | 'selected'>('ready')
   // Đếm số lần chép để bấm lại thì vệt chọn chạy lại từ đầu.
   const [copies, setCopies] = useState(0)
@@ -40,6 +40,17 @@ export function CommandLine({ command }: { command: string }) {
         <Check size={18} weight="bold" className="done-icon" />
       </button>
       <span role="status">{status}</span>
+    </div>
+  )
+}
+
+/** Các lệnh chạy cùng một chỗ, gộp vào một khung. Mỗi dòng chép riêng được. */
+export function CommandGroup({ commands }: { commands: string[] }) {
+  return (
+    <div className="command-group">
+      {commands.map((c) => (
+        <CommandLine key={c} command={c} />
+      ))}
     </div>
   )
 }

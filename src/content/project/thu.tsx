@@ -18,8 +18,16 @@ export const thu: ProjectTopic = {
         </>
       ),
     },
-    { term: 'Ba mailing list', detail: 'toancuc gồm mọi hộp thư. trucban gồm Phòng 1. nghiepvu gồm Phòng 2 đến Phòng 6.' },
-    { term: 'Cô lập thư ra ngoài', detail: 'Card NAT của SRV01 được tắt và MDaemon không chuyển tiếp thư ra ngoài miền.' },
+    { term: 'Ba mailing list', detail: 'toancuc gồm mọi hộp thư. trucban gồm Phòng 1. nghiepvu gồm các hộp thư của Phòng 2 đến Phòng 6.' },
+    {
+      term: 'Webmail',
+      detail: (
+        <>
+          Mở tại <code>https://mail.c02.lab.test:3443</code>. Port 443 đã dành cho hai website trên IIS.
+        </>
+      ),
+    },
+    { term: 'Thư gửi ra ngoài', detail: 'Card NAT của SRV01 được tắt nên thư gửi ra ngoài nằm lại trong hàng đợi Remote Queue. MDaemon chưa có quy tắc chặn riêng.' },
   ],
-  checks: [{ device: 'SRV01', commands: [], purpose: 'Gửi thư giữa hai máy trạm, gửi tới toancuc và gửi thử tới một địa chỉ bên ngoài.' }],
+  checks: [{ device: 'SRV01', commands: [], purpose: 'Mở Webmail bằng HTTPS, trình duyệt không được hiện cảnh báo chứng chỉ. Gửi thư giữa hai máy trạm, gửi tới toancuc và gửi thử tới một địa chỉ bên ngoài.' }],
 }

@@ -4,9 +4,9 @@ import * as P from './project'
 
 export const theoryGroups: Group<TheoryTopic>[] = [
   { label: 'Phần mở đầu', detail: '', topics: [T.toanCanh, T.kienTruc] },
-  { label: 'Lớp 1', detail: 'Hạ tầng mạng', topics: [T.subnet, T.dinhTuyen, T.acl] },
+  { label: 'Lớp 1', detail: 'Hạ tầng mạng', topics: [T.subnet, T.dinhTuyen, T.acl, T.tuongLua] },
   { label: 'Lớp 2', detail: 'Dịch vụ mạng', topics: [T.dhcp, T.dns] },
-  { label: 'Lớp 3', detail: 'Tài khoản và chính sách', topics: [T.activeDirectory, T.nhomQuyen, T.kerberos, T.gpo] },
+  { label: 'Lớp 3', detail: 'Tài khoản và chính sách', topics: [T.activeDirectory, T.nhomQuyen, T.kerberos, T.gpo, T.nhatKy] },
   { label: 'Lớp 4', detail: 'Dữ liệu và ứng dụng', topics: [T.raid, T.shareNtfs, T.saoLuu, T.web, T.thu] },
 ]
 
@@ -16,6 +16,7 @@ export const projectGroups: Group<ProjectTopic>[] = [
   { label: 'DC01, DC02', detail: 'Domain Controller', topics: [P.dhcp, P.dns, P.cayOu, P.agdlp, P.dongBoGio, P.gpo] },
   { label: 'FS01', detail: 'Máy chủ tệp', topics: [P.pool, P.quyenThuMuc, P.saoLuu] },
   { label: 'SRV01', detail: 'Web và thư', topics: [P.web, P.thu] },
+  { label: 'FW01, ADM01', detail: 'Vùng quản trị', topics: [P.tuongLua, P.nhatKy] },
 ]
 
 export const areas = {

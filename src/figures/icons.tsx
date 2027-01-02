@@ -1,12 +1,12 @@
 ﻿import type { ReactNode } from 'react'
 
-export type IconKind = 'srv' | 'pc' | 'web' | 'usr' | 'grp' | 'dir' | 'disk' | 'doc'
+export type IconKind = 'srv' | 'pc' | 'web' | 'usr' | 'grp' | 'dir' | 'disk' | 'doc' | 'fw'
 
 type Position = { x: number; y: number; on?: boolean }
 
 /**
  * Bộ hình thiết bị nét phẳng, cùng một độ dày. Bình thường là nét viền, đang chọn thì tô đặc.
- * Ba màu --rim (viền), --face (thân), --mark (chi tiết) đặt ở figures.css.
+ * Ba màu --rim (viền), --face (thân), --detail (chi tiết) đặt ở figures.css.
  */
 function Equipment({ x, y, on, children }: Position & { children: ReactNode }) {
   return (
@@ -100,7 +100,16 @@ function Folder() {
   )
 }
 
-const symbols = { srv: Server, pc: Computer, web: Browser, usr: User, grp: Group, dir: Folder, disk: Disk, doc: Doc }
+function Firewall() {
+  return (
+    <>
+      <rect x="-29" y="5" width="58" height="42" rx="4" />
+      <path className="mk" d="M-29 19h58M-29 33h58M-10 5v14M10 5v14M-19 19v14M0 19v14M19 19v14M-10 33v14M10 33v14" />
+    </>
+  )
+}
+
+const symbols = { srv: Server, pc: Computer, web: Browser, usr: User, grp: Group, dir: Folder, disk: Disk, doc: Doc, fw: Firewall }
 
 export function Glyph({ kind, x = 0, y = 0, on }: { kind: IconKind; x?: number; y?: number; on?: boolean }) {
   const Symbol = symbols[kind]

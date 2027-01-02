@@ -11,7 +11,7 @@ export const saoLuu: ProjectTopic = {
   Figure: RecoveryFigure,
   caption: 'Quan hệ giữa sự cố, nguồn khôi phục và thao tác khôi phục.',
   visuals: [
-    { at: 'thong-so', Body: BackupPathVisual, caption: 'Nơi lưu bản sao của dữ liệu và của Domain Controller.' },
+    { at: 'thong-so', Body: BackupPathVisual, caption: 'Nơi lưu bản sao của dữ liệu, gồm cả bản cất ngoài máy, và của Domain Controller.' },
   ],
   facts: [
     {
@@ -24,7 +24,8 @@ export const saoLuu: ProjectTopic = {
     },
     { term: 'Hai Domain Controller', detail: 'System State của DC01 và DC02 được sao lưu ra ổ riêng.' },
     { term: 'Tài khoản chạy lịch', detail: 'svc.backup thuộc nhóm Backup Operators và không thuộc Domain Admins.' },
-    { term: 'Hạn chế', detail: 'Volume E vẫn nằm trên FS01. Nếu hỏng cả máy chủ này, bản sao lưu cũng mất. Triển khai thực tế cần thêm một bản ở vị trí khác.' },
+    { term: 'Bản sao ngoài máy', detail: 'Ngày 28/12/2026, 94,13 MB dữ liệu được sao lưu sang ổ rời K. Sau khi khôi phục thử thành công, ổ được tháo ra và cất ở laptop khác.' },
+    { term: 'Hạn chế', detail: 'Bản sao trên ổ K mới làm một lần. Việc khôi phục miền từ System State và khôi phục cấu hình router chưa được thử.' },
   ],
   checks: [],
 }

@@ -213,19 +213,19 @@ export function DoraFigure() {
 }
 
 const nameParts = [['www', 'hostname'], ['example', 'domain'], ['com', 'TLD'], ['.', 'root']]
-const dnsSteps = [
-  { name: 'Root', part: 3, title: 'Truy vấn root server', text: 'Root server trả về địa chỉ của máy chủ quản lý TLD com.' },
-  { name: 'TLD', part: 2, title: 'Truy vấn máy chủ của TLD com', text: 'Máy chủ này trả về địa chỉ của máy chủ quản lý zone example.com.' },
-  { name: 'Domain', part: 1, title: 'Truy vấn authoritative server của example.com', text: 'Máy chủ này quản lý zone, chứa bản ghi của www và trả về địa chỉ IP.' },
-  { name: 'Kết quả', part: 0, title: 'Trả kết quả cho máy trạm', text: 'Máy chủ DNS nội bộ gửi địa chỉ cho máy trạm và lưu kết quả trong cache theo thời gian TTL.' },
+const dnsLevels = [
+  { name: 'Root', part: 3, title: 'Gốc của cây tên miền', text: 'Các root server biết máy chủ quản lý từng TLD.' },
+  { name: 'TLD', part: 2, title: 'Tên miền cấp cao nhất', text: 'Máy chủ của com biết máy chủ quản lý example.com.' },
+  { name: 'Domain', part: 1, title: 'Tên miền của một tổ chức', text: 'Máy chủ của example.com giữ zone, chứa bản ghi của các tên bên trong.' },
+  { name: 'Hostname', part: 0, title: 'Tên của một máy trong miền', text: 'Bản ghi A của www chứa địa chỉ IP cần tìm.' },
 ]
 
 export function DnsNameFigure() {
   const [i, setI] = useState(0)
-  const s = dnsSteps[i]
+  const s = dnsLevels[i]
   return (
     <>
-      <Stepper numbered items={dnsSteps.map((x) => x.name)} value={i} onChange={setI} />
+      <Stepper items={dnsLevels.map((x) => x.name)} value={i} onChange={setI} label="Chọn một cấp của tên miền" />
       <div className="nm">
         {nameParts.map(([part, kind], j) => (
           <span key={part} className={j === s.part ? 'on' : ''}>
@@ -342,7 +342,7 @@ export function GroupLinksFigure() {
 const kerberosSteps = [
   { name: 'Đăng nhập', title: 'Máy trạm nhận TGT', text: 'Máy trạm xác thực với KDC bằng khóa tạo từ mật khẩu. Mật khẩu không được truyền trên mạng.' },
   { name: 'Xin service ticket', title: 'Máy trạm nhận service ticket', text: 'KDC kiểm tra TGT và cấp service ticket chỉ có hiệu lực với một dịch vụ.' },
-  { name: 'Truy cập', title: 'Máy chủ kiểm tra service ticket', text: 'Máy chủ giải mã ticket bằng khóa của mình và xác định được người dùng.' },
+  { name: 'Truy cập', title: 'Máy chủ kiểm tra service ticket', text: 'Máy chủ giải mã vé bằng khóa của mình và xác định được người dùng.' },
 ]
 
 export function KerberosFigure() {
@@ -350,7 +350,7 @@ export function KerberosFigure() {
   return (
     <>
       <Stepper numbered items={kerberosSteps.map((s) => s.name)} value={i} onChange={setI} />
-      <Scene3D height={350} label={`Trao đổi ticket giữa máy trạm, KDC và máy chủ, bước ${kerberosSteps[i].name}`}>
+      <Scene3D height={350} label={`Trao đổi vé giữa máy trạm, KDC và máy chủ, bước ${kerberosSteps[i].name}`}>
         <KerberosTickets step={i} />
       </Scene3D>
       <Explain title={kerberosSteps[i].title}>{kerberosSteps[i].text}</Explain>
@@ -538,7 +538,7 @@ export function HttpFigure() {
 }
 
 const mailNotes = [
-  ['Gửi thư lên máy chủ A', 'Mail client của người gửi kết nối tới máy chủ A bằng SMTP.'],
+  ['Gửi thư lên máy chủ A', 'MUA của người gửi kết nối tới máy chủ A bằng SMTP.'],
   ['Chuyển thư tới máy chủ B', 'Máy chủ A truy vấn bản ghi MX của miền nhận để xác định máy chủ B, sau đó chuyển thư bằng SMTP.'],
   ['Người nhận đọc thư', 'Với IMAP, thư được giữ trên máy chủ B. Với POP3, thư được tải về máy của người nhận.'],
 ]
@@ -559,6 +559,72 @@ export function MailFigure() {
         rows={[[{ from: 0, to: 1, text: 'SMTP' }], [{ from: 1, to: 2, text: 'SMTP' }], [{ from: 2, to: 3, text: 'IMAP' }]]}
       />
       <Explain title={mailNotes[i][0]}>{mailNotes[i][1]}</Explain>
+    </>
+  )
+}
+
+const states = [
+  { name: 'Mở kết nối', out: true, text: 'kết nối mới', tone: 'ok' as Tone, title: 'Quy tắc cho phép, kết nối được ghi lại', note: 'Máy bên trong mở kết nối tới port 443. Tường lửa xét quy tắc, chuyển gói tin và thêm một dòng vào bảng trạng thái.', table: true },
+  { name: 'Gói trả lời', out: false, text: 'trả lời', tone: 'ok' as Tone, title: 'Khớp bảng trạng thái, được đi vào', note: 'Địa chỉ và port của gói tin khớp dòng đã ghi, nên tường lửa không cần xét quy tắc ở chiều vào.', table: true },
+  { name: 'Kết nối lạ', out: false, text: 'kết nối mới', tone: 'bad' as Tone, title: 'Không khớp dòng nào, bị chặn', note: 'Máy bên ngoài tự mở kết nối tới port 3389. Gói tin không thuộc kết nối đã ghi và không có quy tắc cho phép.', table: true },
+]
+
+export function StatefulFigure() {
+  const [i, setI] = useState(0)
+  const s = states[i]
+  const blocked = s.tone === 'bad'
+  return (
+    <>
+      <Stepper numbered items={states.map((x) => x.name)} value={i} onChange={setI} />
+      <Sequence
+        current={0}
+        lanes={[{ kind: 'pc', name: 'Máy bên trong' }, { kind: 'fw', name: 'Tường lửa' }, { kind: 'srv', name: 'Máy bên ngoài' }]}
+        rows={[
+          s.out
+            ? [{ from: 0, to: 1, text: s.text }, { from: 1, to: 2, text: 'chuyển tiếp' }]
+            : blocked
+              ? [{ from: 2, to: 1, text: s.text }]
+              : [{ from: 2, to: 1, text: s.text }, { from: 1, to: 0, text: 'chuyển tiếp' }],
+        ]}
+      />
+      <div className="rec">
+        <div className={blocked ? 'r3' : 'r3 on'}>
+          <b>10.0.1.20, port 50112</b>
+          <span>TCP</span>
+          <span>203.0.113.9, port 443</span>
+        </div>
+        {blocked && (
+          <div className="r3">
+            <b>203.0.113.7</b>
+            <span>TCP</span>
+            <span>10.0.1.20, port 3389: không có trong bảng</span>
+          </div>
+        )}
+      </div>
+      <Explain tone={s.tone} title={s.title}>
+        {s.note}
+      </Explain>
+    </>
+  )
+}
+
+const collectModes = [
+  { name: 'Collector initiated', opener: 1, title: 'Máy thu thập mở kết nối', note: 'Quản trị viên khai báo danh sách máy nguồn trên máy thu thập. Phù hợp khi số máy ít và máy thu thập nằm sau tường lửa.' },
+  { name: 'Source initiated', opener: 0, title: 'Máy nguồn mở kết nối', note: 'Máy nguồn nhận địa chỉ máy thu thập qua GPO rồi tự đăng ký. Phù hợp khi có nhiều máy, nhưng phải mở chiều vào tới máy thu thập.' },
+]
+
+export function CollectFigure() {
+  const [i, setI] = useState(0)
+  const m = collectModes[i]
+  return (
+    <>
+      <Stepper items={collectModes.map((x) => x.name)} value={i} onChange={setI} label="Chọn kiểu thu thập" />
+      <Sequence
+        current={1}
+        lanes={[{ kind: 'srv', name: 'Máy nguồn' }, { kind: 'pc', name: 'Máy thu thập' }]}
+        rows={[[{ from: m.opener, to: 1 - m.opener, text: 'mở kết nối' }], [{ from: 0, to: 1, text: 'gửi sự kiện' }]]}
+      />
+      <Explain title={m.title}>{m.note}</Explain>
     </>
   )
 }

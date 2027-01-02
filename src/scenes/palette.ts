@@ -19,15 +19,15 @@ export interface Palette {
   good: string
 }
 
-const shared = { gold: '#f4b52e', bad: '#d8432b', good: '#2fa36b' }
+const shared = { gold: '#e2a93b', bad: '#bf4231', good: '#2f8f63' }
 
 const light: Palette = {
   ...shared,
-  accent: '#2a5bdc',
-  accentDark: '#1747c9',
-  accentSoft: '#8faaf0',
-  body: '#c5d0e1',
-  bodyDark: '#93a4bf',
+  accent: '#2a5ca8',
+  accentDark: '#1f4f99',
+  accentSoft: '#8faad2',
+  body: '#c9d1dd',
+  bodyDark: '#98a5b8',
   router: '#2c3c5a',
   routerTop: '#5b6f94',
   slab: '#ffffff',
@@ -38,15 +38,15 @@ const light: Palette = {
 
 const dark: Palette = {
   ...shared,
-  accent: '#5b86f5',
-  accentDark: '#3a62cf',
-  accentSoft: '#9db7fa',
+  accent: '#5a88cf',
+  accentDark: '#3767b3',
+  accentSoft: '#9dbbea',
   body: '#4a5d80',
   bodyDark: '#33435f',
   router: '#7283a3',
   routerTop: '#a0afc8',
-  slab: '#22314c',
-  slabEdge: '#3a4e72',
+  slab: '#223047',
+  slabEdge: '#3a4c69',
   wire: '#6d83a8',
   screen: '#0f192b',
 }

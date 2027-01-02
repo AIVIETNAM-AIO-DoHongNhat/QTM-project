@@ -180,6 +180,33 @@ export function Router({ at, on }: { at: V3; on?: boolean }) {
   )
 }
 
+const BRICK_ROWS = [
+  [-0.47, 0, 0.47],
+  [-0.59, -0.235, 0.235, 0.59],
+  [-0.47, 0, 0.47],
+]
+
+/** Tường lửa, vẽ thành bức tường ba hàng gạch. */
+export function Firewall({ at, on }: { at: V3; on?: boolean }) {
+  const pal = usePalette()
+  return (
+    <group position={at}>
+      <mesh position-y={0.36}>
+        <boxGeometry args={[1.38, 0.68, 0.24]} />
+        <meshStandardMaterial color={on ? pal.accentSoft : pal.routerTop} roughness={0.8} />
+      </mesh>
+      {BRICK_ROWS.map((row, r) =>
+        row.map((x) => (
+          <mesh key={`${r}${x}`} position={[x, 0.13 + r * 0.23, 0]} castShadow receiveShadow>
+            <boxGeometry args={[Math.abs(x) > 0.5 ? 0.2 : 0.43, 0.19, 0.34]} />
+            <meshStandardMaterial color={on ? pal.accent : pal.router} roughness={0.6} />
+          </mesh>
+        )),
+      )}
+    </group>
+  )
+}
+
 export function Computer({ at, on }: { at: V3; on?: boolean }) {
   const pal = usePalette()
   return (

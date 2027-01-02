@@ -1,98 +1,94 @@
 :root {
   --sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  /* Chỉ dùng cho tên bài, tên mục và câu ghi nhớ. */
+  --serif: 'Source Serif 4', Georgia, serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  --s1: 13px;
-  --s2: 14px;
-  --s3: 16px;
-  --s4: 18px;
-  --s5: 22px;
-  --s6: 28px;
-  --s7: 40px;
+  /* Thang chữ. Mọi cỡ chữ lấy từ đây, chữ mã nhỏ hơn 0,93 lần vì phông mã trông to hơn. */
+  --s1: 13px; /* nhãn phụ, chú thích trong hình */
+  --s2: 15px; /* giao diện, bảng, chữ trong hình */
+  --s3: 17px; /* nội dung bài */
+  --s4: 20px; /* câu định nghĩa, tên chương */
+  --s5: 24px; /* câu ghi nhớ, số lớn trong hình */
+  --s6: 28px; /* tên mục */
+  --s7: 36px; /* tên khối ở trang chủ */
+  --s8: 48px; /* tên bài */
+  --s9: 64px; /* tên môn học */
 
-  --r: 10px;
-  --bar: 72px;
+  /* Lưới hai cột của mọi bài: cột nhãn bên trái, cột nội dung bên phải. */
+  --label: 212px;
+  --gap: 32px;
+
+  --r: 8px;
+  /* Khung lớn: hình, bảng chương, khối kết bài. */
+  --r-lg: 14px;
+  --bar: 64px;
 
   color-scheme: light;
   /* Nền trang, mặt giấy, ô nhỏ nằm trong mặt giấy. */
-  --canvas: #f6f8fd;
+  --canvas: #fff;
   --surface: #fff;
-  --card: #f7f9fb;
-  --ink: #101e40;
-  --mut: #55637a;
-  --line: #dfe5f0;
-  /* Viền của nút và ô nhập, đậm hơn đường kẻ thường. */
-  --edge-ui: #7f8da3;
+  --card: #f4f6f9;
+  --ink: #13233c;
+  --mut: #54627a;
+  --line: #e3e8ef;
+  /* Viền của ô nhập, đậm hơn đường kẻ thường. */
+  --edge-ui: #8592a6;
 
   /* Màu nhấn: nút, liên kết, mục đang chọn. */
-  --pri: #245beb;
-  --fill: #245beb;
-  --fill-2: #5c82e6;
-  --deep: #12389f;
-  --t1: #f3f6fd;
-  --t2: #e4ebfc;
-  --t3: #b9c8ee;
+  --pri: #1f4f99;
+  --fill: #1f4f99;
+  --fill-2: #6b8dc2;
+  --deep: #173b73;
+  --t1: #f4f6fa;
+  --t2: #e5ebf5;
+  --t3: #b9c7de;
 
-  --ok: #0f7048;
-  --gold: #f4b52e;
-  --focus: #245beb;
-  --bad: #b3321f;
-  --bad-fill: #b3321f;
-  --bad-t: #fcebe7;
+  --ok: #1b6b4a;
+  --gold: #e2a93b;
+  --focus: #1f4f99;
+  --bad: #a93226;
+  --bad-fill: #a93226;
+  --bad-t: #f9ebe8;
 
-  --code-bg: #14213a;
-  --code-ink: #e8eefb;
-  --code-mut: #a9b8d3;
+  --code-bg: #f4f6f9;
+  --code-ink: #13233c;
+  --code-mut: #54627a;
 
-  --shadow: 0 16px 48px #12203a33;
+  --shadow: 0 12px 40px #13233c2e;
+  /* Nâng hình ở trang chủ khỏi nền. */
+  --lift: 0 1px 2px #13233c0a, 0 24px 56px -20px #1f4f9933;
 
-  /* Mỗi lớp mạng một màu, như vỏ cáp trong tủ mạng. */
-  --l0: #5b6b82;
-  --l1: #0f7b6c;
-  --l2: #a35a00;
-  --l3: #8a3a8f;
-  --l4: #b0412e;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --canvas: #0f1726;
-  --surface: #162033;
-  --card: #1d2a41;
-  --ink: #e7edf6;
-  --mut: #a3b2c9;
-  --line: #2c3b55;
-  --edge-ui: #6f82a1;
+  --canvas: #0f1724;
+  --surface: #151f2f;
+  --card: #1c283b;
+  --ink: #e6ebf3;
+  --mut: #a2afc3;
+  --line: #2a384e;
+  --edge-ui: #6d7e99;
 
-  --pri: #9bb8ff;
-  --fill: #2f5fdb;
-  --fill-2: #7ea0f5;
-  --deep: #c9d8ff;
-  --t1: #1a2740;
-  --t2: #22345a;
-  --t3: #3b5287;
+  --pri: #9dbbea;
+  --fill: #3767b3;
+  --fill-2: #7d9fd6;
+  --deep: #c6d7f3;
+  --t1: #19253a;
+  --t2: #22324e;
+  --t3: #3d5278;
 
-  --ok: #66cf9f;
-  --focus: #9bb8ff;
-  --bad: #ff9d8a;
-  --bad-fill: #b93d29;
-  --bad-t: #43262a;
+  --ok: #6cc79d;
+  --focus: #9dbbea;
+  --bad: #f2a091;
+  --bad-fill: #b04536;
+  --bad-t: #3e282a;
 
-  --code-bg: #0a111e;
-  --code-ink: #dfe8f8;
-  --code-mut: #93a4c0;
+  --code-bg: #1c283b;
+  --code-ink: #dde6f4;
+  --code-mut: #93a3bd;
 
-  --shadow: 0 16px 48px #0008;
-
-  --l0: #a3b2c9;
-  --l1: #5fc7b5;
-  --l2: #e3a75b;
-  --l3: #d79bdd;
-  --l4: #f1957f;
+  --shadow: 0 12px 40px #0008;
+  --lift: none;
 }
-
-[data-layer='0'] { --layer: var(--l0); }
-[data-layer='1'] { --layer: var(--l1); }
-[data-layer='2'] { --layer: var(--l2); }
-[data-layer='3'] { --layer: var(--l3); }
-[data-layer='4'] { --layer: var(--l4); }

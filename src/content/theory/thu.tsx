@@ -6,48 +6,43 @@ export const thu: TheoryTopic = {
   id: 'thu-dien-tu',
   nav: 'Thư điện tử',
   title: 'Dịch vụ thư điện tử',
-  summary: 'Máy chủ thư nhận, lưu và chuyển thư giữa các hộp thư.',
+  summary: 'Thư điện tử là dịch vụ gửi, chuyển và lưu thư giữa các hộp thư, kể cả khi người nhận không trực tuyến.',
   related: 'thu-mdaemon',
-  problem: {
-    issue: 'Các phòng cần trao đổi văn bản có lưu vết, kể cả khi người nhận không trực tuyến. Thư mục chia sẻ không thông báo cho người nhận và không lưu lịch sử trao đổi.',
-    need: 'Cần một máy chủ giữ thư cho đến khi người nhận đọc và chuyển được thư tới miền khác.',
-  },
-  concept: (
-    <>
-      <p>SMTP là giao thức gửi và chuyển thư. IMAP và POP3 là hai giao thức nhận thư.</p>
-      <p>Máy chủ thư lưu hộp thư (mailbox) của người dùng trong miền và chuyển thư tới máy chủ của miền khác.</p>
-    </>
-  ),
-  stepsTitle: 'Hành trình của một bức thư',
-  review: {
-    question: 'Ứng dụng vẫn đọc được thư cũ trên máy chủ qua IMAP nhưng không gửi được thư mới. Nên kiểm tra dịch vụ nào?',
-    answer: 'Kiểm tra cấu hình gửi thư SMTP và phản hồi từ máy chủ gửi. IMAP chỉ giúp ứng dụng truy cập hộp thư, nên kết nối IMAP thành công chưa xác nhận được bước gửi.',
-  },
-  steps: [
-    { name: 'Gửi thư lên máy chủ', text: 'Mail client gửi thư lên máy chủ bằng SMTP.' },
-    { name: 'Xét miền người nhận', text: 'Máy chủ xác định miền của người nhận.' },
-    { name: 'Lưu hoặc chuyển tiếp', text: 'Nếu cùng miền, máy chủ lưu thư vào hộp thư. Nếu khác miền, máy chủ truy vấn bản ghi MX rồi chuyển thư.' },
-    { name: 'Đọc thư', text: 'Người nhận đọc thư bằng IMAP hoặc POP3.' },
+  problem: 'Các phòng cần trao đổi văn bản có lưu lịch sử. Thư mục chia sẻ không báo cho người nhận và không lưu lịch sử trao đổi.',
+  terms: [
+    { term: 'MUA (Mail User Agent)', text: 'Chương trình soạn và đọc thư, ví dụ Webmail, Outlook.' },
+    { term: 'MTA (Mail Transfer Agent)', text: 'Thành phần chuyển thư giữa các máy chủ.' },
+    { term: 'MDA (Mail Delivery Agent)', text: 'Thành phần đặt thư vào đúng hộp thư.' },
+    { term: 'Hộp thư (mailbox)', text: 'Nơi máy chủ lưu thư của một người dùng.' },
+    { term: 'Bản ghi MX', text: 'Cho biết máy chủ nhận thư của một miền.' },
   ],
-  visuals: [
-    { at: 'cac-buoc', Body: DeliverMailVisual, caption: 'Đường đi của thư trong hai trường hợp.' },
-  ],
-  Figure: MailFigure,
-  caption: 'Đường đi của một thư giữa hai miền khác nhau, theo thứ tự từ trên xuống.',
-  table: {
+  principle: {
+    lead: 'Thư đi qua máy chủ của người gửi rồi tới máy chủ của người nhận.',
+    steps: [
+      { name: 'Gửi lên máy chủ', text: 'MUA gửi thư bằng SMTP.' },
+      { name: 'Xét miền người nhận', text: 'Cùng miền thì lưu vào hộp thư, khác miền thì tra bản ghi MX.' },
+      { name: 'Chuyển thư', text: 'Chuyển tới máy chủ của miền nhận bằng SMTP.' },
+      { name: 'Nhận thư', text: 'Đọc thư bằng IMAP, POP3 hoặc Webmail.' },
+    ],
+  },
+  more: {
     title: 'Các giao thức thư',
     head: ['Giao thức', 'Port', 'Chức năng'],
     rows: [
       ['SMTP', '25', 'Chuyển thư giữa các máy chủ'],
-      ['SMTP Submission', '587', 'Ứng dụng gửi thư lên máy chủ'],
-      ['IMAP', '143', 'Đọc thư trên máy chủ, nhiều thiết bị có cùng trạng thái'],
-      ['POP3', '110', 'Tải thư về máy, có thể giữ bản trên máy chủ tùy cấu hình'],
+      ['SMTP Submission', '587', 'Gửi thư từ MUA lên máy chủ'],
+      ['IMAP', '143', 'Đọc thư ngay trên máy chủ'],
+      ['POP3', '110', 'Tải thư về máy, thường xóa bản trên máy chủ'],
     ],
   },
-  duties: [
-    'Không cấu hình máy chủ thành open relay, là máy chủ chuyển tiếp thư cho mọi người gửi.',
-    'Tạo mailing list (nhóm thư) theo phòng để gửi một thư tới nhiều người.',
-    'Sao lưu hộp thư cùng với dữ liệu nghiệp vụ.',
+  Figure: MailFigure,
+  caption: 'Đường đi của một thư giữa hai miền khác nhau, theo thứ tự từ trên xuống.',
+  visuals: [
+    { at: 'mo-rong', Body: DeliverMailVisual, caption: 'Giao thức và port dùng trên từng chặng, trong hai trường hợp.' },
   ],
-  takeaway: 'Gửi thư và nhận thư dùng hai nhóm giao thức khác nhau. Khi có lỗi, cần xác định thư dừng ở bước gửi, bước chuyển hay bước nhận.',
+  takeaway: 'Gửi và chuyển thư dùng SMTP, đọc thư dùng IMAP hoặc POP3.',
+  review: {
+    question: 'Vẫn đọc được thư cũ qua IMAP nhưng không gửi được thư mới. Nên kiểm tra dịch vụ nào?',
+    answer: 'Kiểm tra SMTP, vì gửi thư dùng SMTP. IMAP chỉ dùng để đọc thư trên máy chủ.',
+  },
 }

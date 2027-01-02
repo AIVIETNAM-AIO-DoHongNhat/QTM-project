@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { areas, COMMANDS_ID, layerOf, lessonNumber, topicUrl } from '../content/registry'
+import { areas, COMMANDS_ID, lessonNumber, topicUrl } from '../content/registry'
 import type { Area } from '../content/types'
 import { useSidebar } from '../lib/store'
 import { Tick } from './marks'
@@ -24,7 +24,7 @@ function Toc({ area }: { area: Area }) {
               </small>
             </p>
             {g.topics.map((t) => (
-              <NavLink key={t.id} to={topicUrl(area, t.id)} data-layer={layerOf(area, t.id)}>
+              <NavLink key={t.id} to={topicUrl(area, t.id)}>
                 <small>{lessonNumber(area, t.id)}</small>
                 {t.nav}
                 {isDone(t.id) && <Tick label="đã học" />}
@@ -37,7 +37,7 @@ function Toc({ area }: { area: Area }) {
             <p>
               <b>Tra cứu</b>
             </p>
-            <NavLink to={topicUrl(area, COMMANDS_ID)} data-layer={0}>
+            <NavLink to={topicUrl(area, COMMANDS_ID)}>
               Bảng lệnh kiểm tra
             </NavLink>
           </div>

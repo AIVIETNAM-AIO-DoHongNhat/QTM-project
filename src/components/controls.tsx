@@ -67,7 +67,7 @@ export function Select<V extends string | number>({ label, value, options, onCha
 
 export function DataTable({ head, rows, className }: { head: string[]; rows: ReactNode[][]; className?: string }) {
   return (
-    <table className={className}>
+    <table className={className ?? (head.length === 2 ? 'two' : undefined)}>
       <thead>
         <tr>
           {head.map((h) => (

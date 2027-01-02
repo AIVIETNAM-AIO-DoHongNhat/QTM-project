@@ -13,8 +13,10 @@ export default function DiskArray({ disks, failed, onToggle }: Props) {
   const pal = usePalette()
   const rows = disks[0].length
   const gap = 2
+  // Dãy dài nhìn nghiêng lấn ra mép phải nên cần chừa lề rộng hơn.
+  const margin = disks.length > 3 ? 5 : 1.4
   return (
-    <SceneCanvas span={[Math.max(7, disks.length * gap + 1.4), rows * 0.72 + 3.2]} dir={[0.35, 0.42, 1]} target={[0, rows * 0.36 + 0.3, 0]}>
+    <SceneCanvas span={[Math.max(7, disks.length * gap + margin), rows * 0.72 + 3.2]} dir={[0.35, 0.42, 1]} target={[0, rows * 0.36 + 0.3, 0]}>
       <Ground y={-0.18} />
       <Slab at={[0, 0, 0]} size={[disks.length * gap + 0.6, 2.2]} />
       {disks.map((blocks, i) => {

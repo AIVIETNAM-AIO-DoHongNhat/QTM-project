@@ -12,7 +12,7 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font: var(--s3) / 1.65 var(--sans);
+  font: var(--s2) / 1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 body.locked,
@@ -181,7 +181,7 @@ progress::-moz-progress-bar {
   background: var(--pri);
 }
 kbd {
-  font: 12px var(--mono);
+  font: 13px var(--mono);
   padding: 2px 6px;
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -192,22 +192,20 @@ kbd {
 table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--surface);
-  border-top: 2px solid var(--ink);
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--s2);
   line-height: 1.55;
 }
 th,
 td {
   text-align: left;
   vertical-align: top;
-  padding: 12px 16px;
+  padding: 12px 16px 12px 0;
 }
 thead th {
   font-size: var(--s1);
   font-weight: 600;
   color: var(--mut);
+  white-space: nowrap;
   border-bottom: 1px solid var(--line);
 }
 tbody tr + tr td {
@@ -221,7 +219,7 @@ td:first-child {
   white-space: nowrap;
 }
 .cmp td:nth-child(2) {
-  font: 14px/1.65 var(--mono);
+  font: 14px/24px var(--mono);
 }
 .cmp td:first-child,
 .cmp td:last-child {
@@ -236,7 +234,7 @@ pre {
   border-radius: var(--r);
   background: var(--code-bg);
   color: var(--code-ink);
-  font: 14px/1.65 var(--mono);
+  font: 14px/24px var(--mono);
 }
 .command-line {
   position: relative;
@@ -247,11 +245,13 @@ pre {
   border-radius: var(--r);
   background: var(--code-bg);
 }
-.command-line + .command-line {
-  margin-top: 6px;
+.command-group {
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--code-bg);
 }
 .command-line code {
-  font: 14px/1.6 var(--mono);
+  font: 14px/24px var(--mono);
   color: var(--code-ink);
   white-space: pre-wrap;
 }
@@ -295,12 +295,12 @@ pre {
 }
 @media (hover: hover) {
   .command-line button:hover {
-    background: #ffffff1a;
-    color: #fff;
+    background: var(--t2);
+    color: var(--pri);
   }
 }
 .command-line button:active {
-  background: #ffffff2e;
+  background: var(--t3);
 }
 /* Hai biểu tượng chồng lên nhau, đổi chỗ bằng độ mờ và cỡ. */
 .command-line button svg {
@@ -320,10 +320,9 @@ pre {
   transform: none;
 }
 .command-line[data-state='copied'] button {
-  color: #66cf9f;
+  color: var(--ok);
 }
 .command-line button:focus-visible {
-  outline-color: #9bb8ff;
   outline-offset: -3px;
 }
 /* Chép được thì chỉ đọc cho trình đọc màn hình, không chen thêm dòng làm trang giật. */

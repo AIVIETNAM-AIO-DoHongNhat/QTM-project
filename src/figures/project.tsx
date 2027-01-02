@@ -5,7 +5,7 @@ import { components } from '../content/devices'
 import { evaluate, nvIn, type AclPacket } from '../lib/acl'
 import { loginAllowed } from '../lib/kerberos'
 import { poolStatus } from '../lib/raid'
-import { crossesWorkstationZones, devices, routersBetween, type DeviceId } from '../lib/routing'
+import { blockedAt, devices, hopsBetween, type DeviceId } from '../lib/routing'
 import { hostId24, networkId24 } from '../lib/subnet'
 import { Glyph, Icon, RouterGlyph } from './icons'
 import { Sequence } from './Sequence'
@@ -22,7 +22,7 @@ const journey: { name: string; to: DeviceId; blocked?: boolean; title: string; t
   { name: 'Tìm DC', to: 'DC01', title: 'DNS xác định Domain Controller', text: 'Máy trạm truy vấn bản ghi SRV của miền c02.lab.test và nhận kết quả là DC01, DC02.', cmd: 'nslookup c02.lab.test' },
   { name: 'Xác thực', to: 'DC01', title: 'Kerberos xác thực tài khoản', text: 'DC kiểm tra mật khẩu, trạng thái khóa và khung giờ đăng nhập, sau đó cấp TGT.', cmd: 'klist' },
   { name: 'Áp GPO', to: 'DC01', title: 'GPO được áp dụng', text: 'Máy trạm tải chính sách từ DC và áp các thiết lập như ổ mạng, chặn USB.', cmd: 'gpresult /r' },
-  { name: 'Mở dữ liệu', to: 'FS01', title: 'Truy cập dữ liệu trên FS01', text: 'Quyền NTFS xác định thao tác mà tài khoản được thực hiện.', cmd: 'net use' },
+  { name: 'Mở dữ liệu', to: 'FS01', title: 'Truy cập dữ liệu trên FS01', text: 'Quyền NTFS xác định thao tác mà tài khoản được thực hiện. Dữ liệu truyền qua mạng được mã hóa bằng SMB 3.', cmd: 'net use' },
   { name: 'Lọc gói tin', to: 'WS1', blocked: true, title: 'ACL chặn truy cập vùng Lãnh đạo', text: 'Gói tin gửi tới 10.2.20.0/24 bị hủy tại interface Fa0/0 của R2.', cmd: 'show access-lists' },
 ]
 
@@ -32,7 +32,7 @@ export function JourneyFigure() {
   return (
     <>
       <Stepper numbered items={journey.map((x) => x.name)} value={i} onChange={setI} />
-      <Scene3D height={500} label={`Mạng C02 gồm ba vùng nối qua ba router. Bước ${s.name}: từ máy trạm Phòng 2 tới ${s.to}`}>
+      <Scene3D height={500} label={`Mạng C02 gồm bốn vùng nối qua ba router và một tường lửa. Bước ${s.name}: từ máy trạm Phòng 2 tới ${s.to}`}>
         <C02Network from="WS2" to={s.to} blocked={s.blocked} />
       </Scene3D>
       <Explain title={s.title} tone={s.blocked ? 'bad' : 'info'}>
@@ -43,10 +43,10 @@ export function JourneyFigure() {
 }
 
 const views = [
-  { name: 'Vật lý', title: 'Năm laptop nối vào một switch', text: 'Máy 1 chạy GNS3 với ba router và hai máy trạm. Bốn laptop còn lại mỗi máy chạy một máy chủ ảo ở chế độ Bridged Adapter, nên máy chủ ảo nằm trực tiếp trên mạng của switch.' },
-  { name: 'Logic', mode: 'address', title: 'Ba vùng mạng nối qua ba router', text: 'Mỗi vùng là một subnet /24 và dùng địa chỉ có octet cuối là 1 làm default gateway. Địa chỉ này nằm trên R1 hoặc R2.' },
-  { name: 'Dịch vụ', mode: 'service', title: 'Bốn máy chủ chia nhau các dịch vụ', text: 'DC01 và DC02 cùng chạy AD DS, DNS và DHCP để dự phòng cho nhau. SRV01 chạy web và thư. FS01 lưu dữ liệu và bản sao lưu.' },
-  { name: 'Luồng truy cập', mode: 'flow', title: 'Hai vùng máy trạm chỉ truy cập được vùng máy chủ', text: 'Đường tô màu là lưu lượng được phép. ACL NV-IN trên R2 hủy gói tin từ vùng Phòng 2 đến Phòng 6 gửi tới vùng Lãnh đạo.' },
+  { name: 'Vật lý', title: 'Năm laptop nối vào một switch', text: 'Máy 1 chạy GNS3 với ba router, hai máy trạm, tường lửa C02-FW01 và máy quản trị C02-ADM01. Bốn laptop còn lại mỗi máy chạy một máy chủ ảo ở chế độ Bridged Adapter, nên máy chủ ảo nằm trực tiếp trên mạng của switch.' },
+  { name: 'Logic', mode: 'address', title: 'Bốn vùng mạng nối qua ba router và một tường lửa', text: 'Mỗi vùng là một subnet /24 và dùng địa chỉ có octet cuối là 1 làm default gateway. Địa chỉ này nằm trên R1, R2 hoặc C02-FW01.' },
+  { name: 'Dịch vụ', mode: 'service', title: 'Bốn máy chủ chia nhau các dịch vụ', text: 'DC01 và DC02 cùng chạy AD DS, DNS và DHCP để dự phòng cho nhau. SRV01 chạy web và thư. FS01 lưu dữ liệu và bản sao lưu. ADM01 nằm ở vùng quản trị, dùng để điều khiển và thu thập nhật ký của bốn máy chủ.' },
+  { name: 'Luồng truy cập', mode: 'flow', title: 'Máy trạm chỉ truy cập được vùng máy chủ', text: 'Đường tô màu là lưu lượng được phép. ACL NV-IN trên R2 hủy gói tin từ vùng Phòng 2 đến Phòng 6 gửi tới vùng Lãnh đạo và vùng quản trị. C02-FW01 chặn mọi kết nối mở từ ngoài vào vùng quản trị.' },
 ] as const
 
 export function ArchitectureFigure() {
@@ -80,14 +80,15 @@ export function Inventory() {
 
 /* ---------- router ---------- */
 
-const machines = (['DC01', 'SRV01', 'FS01', 'WS1', 'WS2'] as const).map((id) => ({ value: id as DeviceId, label: devices[id].name }))
+const machines = (['DC01', 'SRV01', 'FS01', 'ADM01', 'WS1', 'WS2'] as const).map((id) => ({ value: id as DeviceId, label: devices[id].name }))
 
 export function AddressFigure() {
   const [from, setFrom] = useState<DeviceId>('WS2')
   const [to, setTo] = useState<DeviceId>('FS01')
   const a = devices[from]
   const b = devices[to]
-  const hops = routersBetween(from, to)
+  const hops = hopsBetween(from, to)
+  const block = blockedAt(from, to)
   return (
     <>
       <div className="pair">
@@ -116,24 +117,27 @@ export function AddressFigure() {
           {a.name} gửi tới {b.name} qua switch, không qua router.
         </Explain>
       ) : (
-        <Explain tone="ok" title={`Khác Network ID, gửi tới default gateway ${networkId24(a.ip)}.1`}>
-          Gói tin đi qua {hops.join(', ')} rồi tới {b.name}.{crossesWorkstationZones(from, to) && ' Sau khi áp ACL, R2 chặn lưu lượng giữa hai vùng này.'}
+        <Explain tone={block ? 'bad' : 'ok'} title={`Khác Network ID, gửi tới default gateway ${networkId24(a.ip)}.1`}>
+          Đường đi là {hops.join(', ')} rồi tới {b.name}.
+          {block?.reply
+            ? ' Gói tin tới nơi, nhưng ACL NV-IN trên R2 hủy gói trả lời.'
+            : block && ` Gói tin bị ${block.at === 'R2' ? 'ACL NV-IN hủy tại R2' : 'tường lửa C02-FW01 chặn'} nên không tới nơi.`}
         </Explain>
       )}
     </>
   )
 }
 
-/** Số hop tới từng mạng, 0 là nối trực tiếp. Lần cập nhật thứ n đưa route n hop vào bảng. */
-const ripTables: [string, [string, number][]][] = [
-  ['R1', [['10.2.10.0', 0], ['10.2.20.0', 0], ['172.16.12.0', 0], ['172.16.23.0', 1], ['10.2.30.0', 2]]],
-  ['R0', [['172.16.12.0', 0], ['172.16.23.0', 0], ['10.2.10.0', 1], ['10.2.20.0', 1], ['10.2.30.0', 1]]],
-  ['R2', [['10.2.30.0', 0], ['172.16.23.0', 0], ['172.16.12.0', 1], ['10.2.10.0', 2], ['10.2.20.0', 2]]],
+/** Số hop tới từng mạng, 0 là có sẵn. Lần cập nhật thứ n đưa route n hop vào bảng. */
+const ripTables: [string, [string, number, string?][]][] = [
+  ['R1', [['10.2.10.0', 0], ['10.2.20.0', 0], ['172.16.12.0', 0], ['172.16.23.0', 1], ['10.2.41.0', 1], ['10.2.40.0', 1], ['10.2.30.0', 2]]],
+  ['R0', [['172.16.12.0', 0], ['172.16.23.0', 0], ['10.2.41.0', 0], ['10.2.40.0', 0, 'static'], ['10.2.10.0', 1], ['10.2.20.0', 1], ['10.2.30.0', 1]]],
+  ['R2', [['10.2.30.0', 0], ['172.16.23.0', 0], ['172.16.12.0', 1], ['10.2.41.0', 1], ['10.2.40.0', 1], ['10.2.10.0', 2], ['10.2.20.0', 2]]],
 ]
 const ripNotes = [
-  ['Bảng định tuyến chỉ có mạng connected', 'R1 chưa có route tới 10.2.30.0 nên hủy gói tin gửi tới Phòng 2.'],
-  ['Router học được route từ neighbor', 'R0 nhận bảng từ R1 và R2, có đủ ba subnet của máy chủ và máy trạm với metric 1 hop.'],
-  ['Mạng hội tụ (convergence)', 'R0 quảng bá tiếp các route đã học. R1 có route tới 10.2.30.0 với metric 2 hop. Cả ba router đều có đủ 5 mạng.'],
+  ['Bảng định tuyến chỉ có mạng cấu hình sẵn', 'Mỗi router biết các mạng nối trực tiếp. R0 có thêm static route tới vùng quản trị 10.2.40.0, next hop là C02-FW01. R1 chưa có route tới 10.2.30.0 nên hủy gói tin gửi tới Phòng 2.'],
+  ['Router học được route từ neighbor', 'R0 nhận bảng từ R1 và R2. R0 cũng quảng bá static route 10.2.40.0 qua RIP, nên R1 và R2 biết đường tới vùng quản trị.'],
+  ['Mạng hội tụ (convergence)', 'R0 quảng bá tiếp các route đã học. R1 có route tới 10.2.30.0 với metric 2 hop. Cả ba router đều có đủ 7 mạng.'],
 ]
 
 export function RipFigure() {
@@ -151,7 +155,7 @@ export function RipFigure() {
               <p>
                 <b>{name}</b>
               </p>
-              {routes.map(([net, hop]) =>
+              {routes.map(([net, hop, kind = 'connected']) =>
                 hop > i ? (
                   <p key={net} className="emp">
                     chưa có
@@ -159,7 +163,7 @@ export function RipFigure() {
                 ) : (
                   <p key={net} className={i > 0 && hop === i ? 'new' : ''}>
                     <code>{net}</code>
-                    {hop ? `${hop} hop` : 'connected'}
+                    {hop ? `${hop} hop` : kind}
                   </p>
                 ),
               )}
@@ -178,6 +182,7 @@ const requests: { label: string; to: DeviceId; packet: AclPacket }[] = [
   { label: 'Mở thư mục trên FS01', to: 'FS01', packet: fromP2(devices.FS01.ip) },
   { label: 'Xin địa chỉ IP qua DHCP', to: 'DC02', packet: { protocol: 'udp', src: '0.0.0.0', dst: '255.255.255.255', srcPort: 'bootpc', dstPort: 'bootps' } },
   { label: 'Đăng nhập miền qua DC01', to: 'DC01', packet: fromP2(devices.DC01.ip) },
+  { label: 'Kết nối tới máy quản trị ADM01', to: 'ADM01', packet: fromP2(devices.ADM01.ip) },
   { label: 'Truy cập Internet', to: 'WS1', packet: fromP2('8.8.8.8') },
 ]
 
@@ -218,7 +223,7 @@ export function NvInFigure() {
 
 const relayNotes = [
   <Explain key="0" title="R2 chuyển tiếp yêu cầu tới DC02">
-    R2 ghi địa chỉ 10.2.30.1 vào trường <code>giaddr</code>. DC02 dựa vào trường này để chọn scope LAN-NGHIEPVU.
+    R2 ghi địa chỉ 10.2.30.1 vào trường <code>giaddr</code>. DC02 dựa vào trường này để chọn scope LAN-NGHIEPVU. DC01 cũng nhận một bản yêu cầu để dự phòng.
   </Explain>,
   <Explain key="1" title="DC02 đề nghị 10.2.30.21">
     Đây là địa chỉ còn trống đầu tiên của scope, vì các địa chỉ từ .1 đến .20 đã được loại.
@@ -310,8 +315,8 @@ const ous: Record<string, [string, string]> = {
   C02: ['OU gốc của đơn vị', 'Chứa toàn bộ OU của đơn vị, tách khỏi các container có sẵn của Windows.'],
   LanhDao: ['Tài khoản Lãnh đạo Cục', 'Liên kết GPO_U_LanhDao để ánh xạ các ổ mạng dành cho lãnh đạo.'],
   CacPhong: ['Sáu OU từ Phong1 đến Phong6', 'Chứa tài khoản cán bộ. GPO_U_CacPhong áp cho mọi phòng, mỗi phòng có thêm một GPO riêng.'],
-  QuanTri: ['Hai OU TKQuanTri và TKDichVu', 'Tách tài khoản quản trị và tài khoản dịch vụ khỏi tài khoản cán bộ.'],
-  MayTinh: ['Hai OU MayChu và MayTram', 'Chứa đối tượng máy tính. Mỗi OU nhận một GPO theo loại máy.'],
+  QuanTri: ['Hai OU TKQuanTri và TKDichVu', 'Tách tài khoản quản trị và tài khoản dịch vụ khỏi tài khoản cán bộ. Tài khoản mồi adm.backup cũng nằm trong TKQuanTri.'],
+  MayTinh: ['Hai OU MayChu và MayTram', 'MayChu gồm SRV01, FS01 và ADM01. MayTram gồm hai máy trạm. Mỗi OU nhận GPO theo loại máy.'],
   Nhom: ['Hai OU NhomChung và NhomQuyen', 'Chứa các nhóm dùng để cấp quyền. OU này không liên kết GPO.'],
   'Domain Controllers': ['DC01 và DC02', 'OU có sẵn của Windows. Hai Domain Controller được giữ nguyên tại đây.'],
 }
@@ -410,15 +415,16 @@ export function ClockFigure() {
   )
 }
 
-const settings = ['Hình nền chung', 'Chặn regedit, cmd, Task Manager', 'Chặn USB và Paint', 'Ổ P, thư mục DungChung', 'Ổ O, thư mục phòng', 'Ổ T, thư mục TrucBan']
+const settings = ['Hình nền chung', 'Chặn regedit, cmd, Task Manager', 'Chặn USB và Paint', 'Tin cậy chứng chỉ web', 'Ổ P, thư mục DungChung', 'Ổ O, thư mục phòng', 'Ổ T, thư mục TrucBan']
 const U = 'GPO_U_CacPhong'
 const M = 'GPO_C_MayTram'
 const LD = 'GPO_U_LanhDao'
+const W = 'GPO_C_TinCayWeb'
 const gpoUsers: { who: string; from: (string | null)[]; title: string; text: string }[] = [
-  { who: 'Cán bộ Phòng 2', from: [U, U, M, U, 'GPO_U_P2', null], title: 'Ba GPO có hiệu lực', text: 'GPO_U_CacPhong được liên kết vào OU cha, GPO_U_P2 vào OU Phong2 và GPO_C_MayTram vào OU của máy trạm.' },
-  { who: 'Cán bộ Phòng 1', from: [U, U, M, U, 'GPO_U_P1', 'GPO_U_P1'], title: 'Phòng 1 có thêm ổ T', text: 'GPO_U_P1 ánh xạ thêm thư mục TrucBan vì Phòng 1 phụ trách trực ban.' },
-  { who: 'Lãnh đạo Cục', from: [null, null, M, LD, LD, LD], title: 'Không áp hình nền và không chặn cmd', text: 'OU LanhDao không liên kết GPO_U_CacPhong. Ổ O của Lãnh đạo trỏ tới thư mục chứa dữ liệu của mọi phòng.' },
-  { who: 'Hỗ trợ kỹ thuật', from: [null, null, M, null, null, null], title: 'Chỉ áp chính sách theo máy', text: 'adm.trangdt thuộc OU QuanTri nên dùng được cmd. USB và Paint vẫn bị chặn vì chính sách áp cho máy trạm.' },
+  { who: 'Cán bộ Phòng 2', from: [U, U, M, W, U, 'GPO_U_P2', null], title: 'Bốn GPO có hiệu lực', text: 'GPO_U_CacPhong được liên kết vào OU cha, GPO_U_P2 vào OU Phong2, GPO_C_MayTram vào OU của máy trạm và GPO_C_TinCayWeb ở cấp miền.' },
+  { who: 'Cán bộ Phòng 1', from: [U, U, M, W, U, 'GPO_U_P1', 'GPO_U_P1'], title: 'Phòng 1 có thêm ổ T', text: 'GPO_U_P1 ánh xạ thêm thư mục TrucBan vì Phòng 1 phụ trách trực ban.' },
+  { who: 'Lãnh đạo Cục', from: [null, null, M, W, LD, LD, LD], title: 'Không áp hình nền và không chặn cmd', text: 'OU LanhDao không liên kết GPO_U_CacPhong. Ổ O của Lãnh đạo trỏ tới thư mục chứa dữ liệu của mọi phòng.' },
+  { who: 'Hỗ trợ kỹ thuật', from: [null, null, M, W, null, null, null], title: 'Chỉ áp chính sách theo máy', text: 'adm.trangdt thuộc OU QuanTri nên dùng được cmd. USB và Paint vẫn bị chặn vì chính sách áp cho máy trạm.' },
 ]
 
 export function GpoFigure() {
@@ -451,7 +457,7 @@ export function PoolFigure() {
   const ok = poolStatus(n)
   return (
     <>
-      <Scene3D height={270} label={`C02-Pool gồm 5 ổ, ${n} ổ đang hỏng`}>
+      <Scene3D height={340} label={`C02-Pool gồm 5 ổ, ${n} ổ đang hỏng`}>
         <DiskArray disks={poolDisks} failed={failed} onToggle={toggle} />
       </Scene3D>
       <DiskButtons failed={failed} onToggle={toggle} />
@@ -527,6 +533,7 @@ const recoveries = [
   ['Hỏng volume dữ liệu', 'Bản sao lưu lúc 21:00 trên volume E', 'Mở Windows Server Backup, chọn Recover và chọn ngày cần khôi phục'],
   ['Xóa nhầm tài khoản', 'AD Recycle Bin', 'Khôi phục đối tượng, giữ nguyên SID và thành viên nhóm'],
   ['Hỏng DC01', 'DC02 tiếp tục phục vụ, System State của DC01 dùng để dựng lại', 'Cài lại DC01 rồi khôi phục System State trong chế độ DSRM'],
+  ['Hỏng FS01', 'Bản sao trên ổ rời K, cất ở laptop khác', 'Gắn ổ K vào máy chủ mới, mở Windows Server Backup và chọn Recover'],
   ['Xóa nhầm scope DHCP', 'Bản sao cấu hình tại C:\\Backup_DHCP trên DC02', 'Mở DHCP console, chọn máy chủ và chọn Restore'],
 ]
 
@@ -560,7 +567,7 @@ export function IisFigure() {
         <text x="50" y="256" textAnchor="middle">duyệt</text>
         <Glyph kind="srv" x={240} y={158} />
         <text x="240" y="236" textAnchor="middle">IIS</text>
-        <text className="s" x="240" y="259" textAnchor="middle">port 80</text>
+        <text className="s" x="240" y="259" textAnchor="middle">port 443</text>
         {sites.map((s, k) => (
           <g key={s.name}>
             <Glyph kind="web" x={392} y={s.top} on={k === i} />
@@ -570,9 +577,9 @@ export function IisFigure() {
         ))}
       </svg>
       {i ? (
-        <Explain title="Trường Host là hoso.c02.lab.test">Site C02-HoSo xác thực bằng Windows Authentication, sau đó xét quyền NTFS trước khi trả trang.</Explain>
+        <Explain title="Trường Host là hoso.c02.lab.test">Site C02-HoSo xác thực bằng Windows Authentication, chỉ nhận thành viên nhóm DL_S_WEB_HoSo_RO và kiểm tra quyền theo phòng trước mỗi lần xem hoặc tải tệp.</Explain>
       ) : (
-        <Explain title="Trường Host là www.c02.lab.test">Site C02-Portal chứa thông tin chung và bật Anonymous Authentication.</Explain>
+        <Explain title="Trường Host là www.c02.lab.test">Site C02-Portal chứa thông tin chung, mở cho mọi tài khoản của miền qua Windows Authentication.</Explain>
       )}
     </>
   )
@@ -583,7 +590,7 @@ const lists = [
   { name: 'toancuc', to: [0, 1, 2, 3, 4, 5], title: 'Cả sáu hộp thư nhận được thư', text: 'Nhóm toancuc gồm mọi hộp thư của hệ thống.' },
   { name: 'trucban', to: [1, 2], title: 'Hai hộp thư của Phòng 1 nhận được thư', text: 'Nhóm trucban dùng cho thông tin trực ban.' },
   { name: 'nghiepvu', to: [3, 4, 5], title: 'Các hộp thư của Phòng 2, Phòng 3 và Phòng 5 nhận được thư', text: 'Nhóm nghiepvu gồm cán bộ từ Phòng 2 đến Phòng 6 có hộp thư.' },
-  { name: 'test@gmail.com', to: [], title: 'Thư không được chuyển ra ngoài', text: 'MDaemon từ chối thư hoặc giữ thư trong hàng đợi. Kết quả này đúng với yêu cầu cô lập.' },
+  { name: 'test@gmail.com', to: [], title: 'Thư không được chuyển ra ngoài', text: 'SRV01 không có kết nối Internet nên MDaemon giữ thư trong hàng đợi Remote Queue.' },
 ]
 
 export function MailboxFigure() {
@@ -606,6 +613,81 @@ export function MailboxFigure() {
       </div>
       <Explain title={l.title} tone={l.to.length ? 'ok' : 'bad'}>
         {l.text}
+      </Explain>
+    </>
+  )
+}
+
+/* ---------- FW01, ADM01 ---------- */
+
+const fwRules = [
+  { port: 'LAN', text: 'cho phép 10.2.40.0/24 tới mọi đích' },
+  { port: 'WAN', text: 'không có quy tắc cho phép, chặn mặc định' },
+]
+const fwCases: { label: string; from: DeviceId; to: DeviceId; title: string; text: string }[] = [
+  { label: 'ADM01 mở Remote Desktop tới FS01', from: 'ADM01', to: 'FS01', title: 'Kết nối đi ra được phép', text: 'FW01 cho phép gói đầu tiên và ghi kết nối vào bảng trạng thái. Gói trả lời của FS01 khớp kết nối này nên được đi vào.' },
+  { label: 'FS01 mở Remote Desktop ngược lại ADM01', from: 'FS01', to: 'ADM01', title: 'FW01 chặn kết nối từ máy chủ', text: 'Gói tin đến từ cổng WAN và không thuộc kết nối nào đã ghi. Máy chủ bị chiếm quyền cũng không mở được kết nối tới máy quản trị.' },
+  { label: 'Máy Phòng 1 ping ADM01', from: 'WS1', to: 'ADM01', title: 'FW01 chặn kết nối từ Phòng 1', text: 'Chiều ngược lại thì ADM01 ping được máy Phòng 1, vì kết nối do vùng quản trị mở.' },
+  { label: 'Máy Phòng 2 ping ADM01', from: 'WS2', to: 'ADM01', title: 'Gói tin bị hủy trước khi tới FW01', text: 'Dòng 40 của ACL NV-IN trên R2 hủy gói tin, nên yêu cầu này không xuất hiện trong nhật ký của tường lửa.' },
+]
+
+export function FirewallFigure() {
+  const [i, setI] = useState(0)
+  const c = fwCases[i]
+  const block = blockedAt(c.from, c.to)
+  const rule = !block ? 0 : block.at === 'FW01' ? 1 : -1
+  return (
+    <>
+      <Select label="Kết nối" value={i} onChange={setI} options={fwCases.map((x, value) => ({ value, label: x.label }))} />
+      <Scene3D height={480} label={`${c.label}: ${block ? `bị chặn tại ${block.at}` : 'được phép'}`}>
+        <C02Network from={c.from} to={c.to} />
+      </Scene3D>
+      <ol className="rules ports">
+        {fwRules.map((r, k) => (
+          <li key={r.port} className={k === rule ? `hit ${block ? 'no' : ''}` : 'skip'}>
+            <b>{r.port}</b>
+            <code>{r.text}</code>
+            <em>{k !== rule ? 'không xét' : block ? 'khớp, chặn' : 'khớp, cho phép'}</em>
+          </li>
+        ))}
+      </ol>
+      <Explain tone={block ? 'bad' : 'ok'} title={c.title}>
+        {c.text}
+      </Explain>
+    </>
+  )
+}
+
+const logCases = [
+  { name: 'Mở tệp mồi', source: 'FS01', act: 'mở tệp mồi', id: '4663', what: 'Có thao tác trên tệp đang được theo dõi', alert: true, title: 'ADM01 hiện cảnh báo', text: 'Tệp mồi không phục vụ công việc, nên mọi lần truy cập đều cần kiểm tra. Sự kiện ghi tên tài khoản và loại thao tác.' },
+  { name: 'Thử tài khoản mồi', source: 'DC', act: 'đăng nhập adm.backup', id: '4771', what: 'Xác thực Kerberos thất bại', alert: true, title: 'ADM01 hiện cảnh báo', text: 'Không ai được dùng adm.backup. Sự kiện ghi địa chỉ IP của máy đã thử đăng nhập.' },
+  { name: 'Khóa tài khoản', source: 'DC', act: 'nhập sai 5 lần', id: '4740', what: 'Tài khoản bị khóa', alert: false, title: 'Sự kiện được lưu để tra cứu', text: 'Người dùng có thể chỉ quên mật khẩu nên hệ thống không hiện cảnh báo. Quản trị viên tìm sự kiện này trong Forwarded Events khi cần.' },
+]
+
+export function LogFigure() {
+  const [i, setI] = useState(0)
+  const c = logCases[i]
+  return (
+    <>
+      <Stepper items={logCases.map((x) => x.name)} value={i} onChange={setI} label="Chọn tình huống" />
+      <Sequence
+        current={2}
+        lanes={[{ kind: 'pc', name: 'Máy trạm' }, { kind: 'srv', name: c.source }, { kind: 'pc', name: 'ADM01' }]}
+        rows={[
+          [{ from: 0, to: 1, text: c.act }],
+          [{ from: 2, to: 1, text: 'hỏi nhật ký' }],
+          [{ from: 1, to: 2, text: `sự kiện ${c.id}` }],
+        ]}
+      />
+      <Chain
+        items={[
+          { label: 'Mã sự kiện', value: c.id, note: c.what },
+          { label: 'Nơi ghi', value: c.source === 'DC' ? 'DC01 hoặc DC02' : c.source, note: 'Nhật ký Security' },
+          { label: 'Trên ADM01', value: 'Forwarded Events', note: c.alert ? 'Tác vụ chạy mỗi phút lọc ra và hiện hộp cảnh báo' : 'Chỉ lưu, không cảnh báo' },
+        ]}
+      />
+      <Explain tone={c.alert ? 'bad' : 'info'} title={c.title}>
+        {c.text}
       </Explain>
     </>
   )

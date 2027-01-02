@@ -27,7 +27,7 @@ export const dongBoGio: ProjectTopic = {
       term: 'Protected Users',
       detail: (
         <>
-          adm.tungnd thuộc nhóm này nên chỉ xác thực bằng Kerberos. Truy cập <code>{'\\\\C02-FS01'}</code> thành công, truy cập <code>{'\\\\10.2.10.30'}</code> bị từ chối.
+          adm.tungnd và adm.trangdt thuộc nhóm này nên chỉ xác thực bằng Kerberos, TGT có hiệu lực bốn giờ. Truy cập <code>{'\\\\C02-FS01'}</code> thành công, truy cập <code>{'\\\\10.2.10.30'}</code> bị từ chối.
         </>
       ),
     },

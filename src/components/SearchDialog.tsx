@@ -27,13 +27,11 @@ const entries = (['theory', 'project'] as const)
           'checks' in t
             ? [t.checks.map((c) => [c.device, c.commands, c.purpose]), t.facts.map((f) => [f.term, f.detail])]
             : [
-                [t.problem.issue, t.problem.need],
-                t.concept,
-                t.stepsTitle,
-                t.steps.map((s) => [s.name, s.text]),
-                t.table.title,
-                t.table.rows,
-                t.duties,
+                t.problem,
+                t.terms.map((x) => [x.term, x.text]),
+                t.principle.lead,
+                t.principle.steps.map((s) => [s.name, s.text]),
+                [t.more?.title, t.more?.rows],
                 t.takeaway,
                 t.review.question,
                 t.review.answer,

@@ -3,7 +3,7 @@ import { evaluate, nvIn, orderExample, type AclPacket } from './acl'
 import { loginAllowed } from './kerberos'
 import { effective } from './permission'
 import { poolStatus, raidLevels, raidReadable } from './raid'
-import { choosePath, crossesWorkstationZones, routersBetween, samplePaths } from './routing'
+import { blockedAt, choosePath, devices, hopsBetween, samplePaths, zoneOf, type DeviceId } from './routing'
 import { describePrefix, networkId24 } from './subnet'
 
 describe('subnet', () => {
@@ -27,6 +27,7 @@ describe('ACL NV-IN', () => {
     ['FS01', ip('10.2.10.30'), 30, 'permit'],
     ['DHCP', { protocol: 'udp', src: '0.0.0.0', dst: '255.255.255.255', srcPort: 'bootpc', dstPort: 'bootps' }, 10, 'permit'],
     ['DC01', ip('10.2.10.10'), 30, 'permit'],
+    ['ADM01', ip('10.2.40.10'), 40, 'deny'],
     ['Internet', ip('8.8.8.8'), 40, 'deny'],
   ])('%s', (_, packet, line, action) => {
     const r = evaluate(nvIn, packet)
@@ -47,13 +48,33 @@ describe('định tuyến', () => {
     expect(choosePath(samplePaths, 'rip').nodes.join('')).toBe('ABD')
     expect(choosePath(samplePaths, 'ospf').nodes.join('')).toBe('ACED')
   })
-  it('chuỗi router giữa các vùng C02', () => {
-    expect(routersBetween('WS2', 'FS01')).toEqual(['R2', 'R0', 'R1'])
-    expect(routersBetween('DC01', 'WS2')).toEqual(['R1', 'R0', 'R2'])
-    expect(routersBetween('WS1', 'DC01')).toEqual(['R1'])
-    expect(routersBetween('DC01', 'FS01')).toEqual([])
-    expect(crossesWorkstationZones('WS1', 'WS2')).toBe(true)
-    expect(crossesWorkstationZones('WS2', 'FS01')).toBe(false)
+  it('các chặng giữa bốn vùng C02', () => {
+    expect(hopsBetween('WS2', 'FS01')).toEqual(['R2', 'R0', 'R1'])
+    expect(hopsBetween('DC01', 'WS2')).toEqual(['R1', 'R0', 'R2'])
+    expect(hopsBetween('WS1', 'DC01')).toEqual(['R1'])
+    expect(hopsBetween('DC01', 'FS01')).toEqual([])
+    expect(hopsBetween('ADM01', 'FS01')).toEqual(['FW01', 'R0', 'R1'])
+    expect(hopsBetween('WS1', 'ADM01')).toEqual(['R1', 'R0', 'FW01'])
+    expect(hopsBetween('ADM01', 'R0')).toEqual(['FW01', 'R0'])
+    expect(hopsBetween('WS2', 'R2')).toEqual(['R2'])
+  })
+  it('FW01 chặn mọi kết nối mở vào vùng quản trị', () => {
+    expect(blockedAt('FS01', 'ADM01')).toEqual({ at: 'FW01' })
+    expect(blockedAt('WS1', 'ADM01')).toEqual({ at: 'FW01' })
+    expect(blockedAt('ADM01', 'FS01')).toBeNull()
+    expect(blockedAt('ADM01', 'WS1')).toBeNull()
+  })
+  it('gói trả lời của máy Phòng 2 bị NV-IN hủy', () => {
+    expect(blockedAt('WS1', 'WS2')).toEqual({ at: 'R2', reply: true })
+    expect(blockedAt('ADM01', 'WS2')).toEqual({ at: 'R2', reply: true })
+    expect(blockedAt('FS01', 'WS2')).toBeNull()
+  })
+  it('máy Phòng 2 bị chặn đúng ở những đích mà ACL NV-IN không cho phép', () => {
+    for (const id of Object.keys(devices) as DeviceId[]) {
+      if (zoneOf(id) === 'staff') continue
+      const { action } = evaluate(nvIn, { protocol: 'ip', src: devices.WS2.ip, dst: devices[id].ip })
+      expect(blockedAt('WS2', id)?.at === 'R2', id).toBe(action === 'deny')
+    }
   })
 })
 

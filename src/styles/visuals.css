@@ -1,15 +1,16 @@
 /* ---------- hình minh họa tĩnh (src/figures/visuals.tsx) ---------- */
 .vis {
   container-type: inline-size;
-  font-size: 15px;
+  font-size: var(--s2);
   line-height: 1.45;
 }
 .shot + * {
-  margin-top: 28px;
+  margin-top: 32px;
 }
 .vis small {
   display: block;
   color: var(--mut);
+  text-wrap: balance;
 }
 
 /* Một thiết bị đứng riêng: hình bên trái, tên bên phải. */
@@ -61,6 +62,9 @@
 /* Chuỗi thiết bị nối bằng mũi tên, xếp ngang khi đủ chỗ. */
 .v-flow {
   display: flex;
+}
+.v-flow + .v-flow {
+  margin-top: 24px;
 }
 .v-flow > .v-node {
   flex: 1.8 1 0;
@@ -131,7 +135,7 @@
   margin-bottom: 16px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--s2);
 }
 .v-panel > p {
   margin-top: 14px;
@@ -164,55 +168,13 @@
   .v-flow.n4:not(.short) > .v-arrow i::after { inset: auto auto -2px -4px; border: 5px solid transparent; border-top: 8px solid var(--edge-ui); border-bottom: 0; }
   .v-flow.n4:not(.short) > .v-arrow i::before { inset: -2px auto auto -4px; border: 5px solid transparent; border-bottom: 8px solid var(--edge-ui); border-top: 0; }
   .v-flow.n4:not(.short) > .v-arrow span { position: static; translate: none; }
-  .v-flow.n4.short { font-size: 13px; }
-}
-
-/* Kiểm tra từ tầng thấp lên. */
-.v-ladder li {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 0 14px;
-  align-items: center;
-  padding: 11px 14px;
-  border-radius: 6px;
-}
-.v-ladder li + li {
-  margin-top: 4px;
-}
-.v-ladder li {
-  background: var(--card);
-}
-.v-ladder i {
-  grid-row: span 2;
-  font-style: normal;
-  font-size: var(--s5);
-  font-weight: 600;
-  text-align: center;
-  color: var(--mut);
-}
-.v-ladder span {
-  color: var(--mut);
-}
-.v-ladder .on {
-  background: var(--t2);
-}
-.v-ladder .on i,
-.v-ladder .on b {
-  color: var(--pri);
-}
-@container (min-width: 460px) {
-  .v-ladder li {
-    grid-template-columns: 28px 9.5em 1fr;
-  }
-  .v-ladder i {
-    grid-row: auto;
-  }
+  .v-flow.n4.short { font-size: var(--s1); }
 }
 
 /* Hai sơ đồ của cùng một mạng. */
 .v-svg {
   width: 100%;
-  max-width: 400px;
+  max-width: 364px;
   margin: auto;
   font-family: var(--sans);
 }
@@ -257,7 +219,7 @@
 .v-addr p code {
   padding: 0;
   background: none;
-  font-size: 16px;
+  font-size: var(--s3);
 }
 .v-addr mark {
   margin-right: 1px;
@@ -405,7 +367,7 @@
     translate: -62% 0;
   }
   .v-lease .mark b {
-    font-size: 12px;
+    font-size: var(--s1);
   }
   .v-lease small span {
     display: none;
@@ -656,7 +618,7 @@
   position: absolute;
   padding: 0;
   background: none;
-  font-size: 13px;
+  font-size: var(--s1);
   white-space: nowrap;
   color: var(--mut);
 }
@@ -694,7 +656,7 @@
   border-radius: 6px;
   background: var(--t2);
   color: var(--deep);
-  font-size: 17px;
+  font-size: var(--s3);
   font-weight: 500;
   text-align: center;
 }
